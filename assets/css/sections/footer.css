@@ -1,0 +1,55 @@
+.site-footer { padding: 0 1rem 1.5rem; }
+.site-footer__frame { --sq: 20px; padding: calc(var(--sq) * 2); border-radius: 2.5rem; }
+.site-footer__inner { padding: 2rem 3rem 1.5rem; color: #fff; background: var(--color-primary); }
+
+.footer-col__toggle { display: flex; align-items: center; justify-content: space-between; width: 100%; margin: 0 0 1rem; padding: 0; font: 700 .9rem var(--font-base); color: #fff; text-align: right; background: none; border: 0; }
+.footer-col__toggle .icon { transition: rotate var(--transition); }
+.footer-col__toggle[aria-expanded="true"] .icon { rotate: 45deg; }
+.footer-links li, .footer-contact li { margin-bottom: .6rem; font-size: .75rem; }
+.footer-links a:hover { text-decoration: underline; }
+.footer-contact li { display: flex; align-items: center; gap: .6rem; }
+.footer-contact__icon { display: grid; place-items: center; width: 28px; height: 28px; border: 1px solid rgba(255,255,255,.6); border-radius: var(--radius-sm); background-color: #FFFFFF1A; }
+.footer-news__text { font-size: .75rem; }
+
+.newsletter { display: flex; overflow: hidden; background: #fff; border: 2px solid var(--color-white); border-radius: var(--radius-sm); }
+.newsletter input { flex: 1; min-width: 0; padding: .6rem; font-size: .75rem; color: #fff; background: var(--color-primary-dark); border: 0; outline: 0; direction: rtl; }
+.newsletter input::placeholder { color: rgba(255,255,255,.8); }
+.newsletter button { padding: 0 .9rem; color: var(--color-primary); background: #fff; border: 0; }
+
+.site-footer__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-block: 1.5rem 1rem; }
+.site-footer__group { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; font-size: .85rem; font-weight: 700; }
+.license { display: grid; place-items: center; width: 56px; height: 52px; font-size: .7rem; color: #fff; background: var(--color-dark); border-radius: var(--radius-sm); }
+
+.site-footer__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem; padding: .9rem 1.25rem; font-size: .72rem; background: var(--color-primary-dark); border-radius: var(--radius-sm); }
+.site-footer__credit, .site-footer__copy { display: flex; flex-direction: row-reverse; align-items: center; gap: .6rem; margin: 0; }
+
+/* Desktop: accordions always open */
+@media (min-width: 768px) {
+  .footer-col .collapse { display: block !important; }
+  .footer-col__toggle { pointer-events: none; cursor: default; }
+}
+
+/* Mobile: checker only at the top and bottom edges, stacked boxes */
+@media (max-width: 767.98px) {
+  .site-footer { padding: 0 .75rem 1rem; }
+  .site-footer__frame { --sq: 13px; padding: 0; overflow: hidden; background: var(--color-primary); border-radius: 1.75rem; }
+  .site-footer__frame::before, .site-footer__frame::after {
+    content: ""; display: block; height: calc(var(--sq) * 2);
+    background: conic-gradient(var(--color-white) 25%, var(--color-primary) 0 50%, var(--color-white) 0 75%, var(--color-primary) 0) 0 0 / calc(var(--sq) * 2) calc(var(--sq) * 2);
+  }
+  .site-footer__inner { padding: 1.5rem 1rem; }
+  .site-footer__inner > .row { --bs-gutter-y: .75rem; }
+
+  .footer-col__toggle { padding: 1rem 1.25rem; margin: 0; font-size: 1rem; background: var(--color-primary-dark); border-radius: var(--radius-md); }
+  /* padding lives on the inner list so the open animation doesn't shift it sideways */
+  .footer-col .collapse ul { padding: 1rem 1.25rem .25rem; }
+
+  .site-footer__row { flex-direction: column; align-items: stretch; margin-block: 1rem; }
+  .site-footer__group { flex-wrap: nowrap; gap: .5rem; }
+  .site-footer__group .btn-social { flex: 1; gap: .3rem; padding: .6rem .25rem; font-size: .72rem; }
+  .site-footer__group .license { flex: 1; width: auto; height: 84px; font-size: .9rem; border-radius: var(--radius-md); }
+
+  .site-footer__bar { display: grid; gap: .75rem; padding: 0; background: none; }
+  .site-footer__credit, .site-footer__copy { flex-direction: row; justify-content: space-between; padding: 1.25rem 1.5rem; font-size: .85rem; line-height: 1.9; background: var(--color-primary-dark); border-radius: var(--radius-md); }
+  .site-footer__copy span { max-width: 11rem; }
+}

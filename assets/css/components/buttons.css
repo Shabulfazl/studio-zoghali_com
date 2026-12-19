@@ -1,0 +1,40 @@
+/* Base for all pill-shaped buttons */
+.btn-brand, .btn-dark-brand, .btn-outline-brand, .btn-outline-dark-brand, .btn-white-pill, .btn-pill, .btn-social {
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  font: 700 .9rem/1.4 var(--font-base); border: 1px solid transparent;
+  border-radius: var(--radius-sm); cursor: pointer; transition: var(--transition); white-space: nowrap;
+}
+.btn-brand { padding: .7rem 1.5rem; color: #fff; background: var(--color-primary); }
+.btn-brand:hover { background: var(--color-primary-dark); color: #fff; }
+.btn-dark-brand { padding: .5rem 1rem; font-size: .8rem; color: #fff; background: var(--color-dark); }
+.btn-dark-brand:hover { background: #000; color: #fff; }
+.btn-outline-brand { padding: .55rem 1.1rem; color: var(--color-primary); background: #fff; border-color: var(--color-primary); }
+.btn-outline-brand:hover { background: var(--color-primary); color: #fff; }
+.btn-outline-dark-brand { padding: .65rem 1.3rem; color: var(--color-dark); background: #fff; border-color: var(--color-dark); }
+.btn-outline-dark-brand:hover { background: var(--color-dark); color: #fff; }
+.btn-white-pill { padding: .45rem 1rem; font-size: .8rem; color: var(--color-primary); background: #fff;}
+.btn-white-pill:hover { background: var(--color-accent); color: var(--color-dark); }
+
+/* Filter tabs */
+.btn-pill { padding: .5rem 1.2rem; color: var(--color-dark); background: #fff; border-color: var(--color-dark); }
+.btn-pill:hover { color: var(--color-primary); border-color: var(--color-primary); }
+.btn-pill.is-active, .btn-pill.is-active:hover { color: #fff; background: var(--color-primary); border-color: var(--color-primary); }
+
+/* Round add button */
+.btn-icon { display: inline-grid; place-items: center; width: 36px; height: 36px; padding: 0; color: var(--color-primary); background: #fff; border: 0; border-radius: 50%; cursor: pointer; transition: var(--transition); }
+.btn-icon:hover { background: var(--color-accent); color: var(--color-dark); }
+
+/* Header square icon button */
+.btn-square { position: relative; display: grid; place-items: center; width: 44px; height: 44px; color: var(--color-dark); background: #fff; border: 2px solid var(--color-dark); border-radius: var(--radius-md); font-size: 1.15rem; }
+.btn-square:hover { color: var(--color-primary); border-color: var(--color-primary); }
+.btn-square__count { position: absolute; top: -8px; right: -8px; display: grid; place-items: center; min-width: 20px; height: 20px; font-size: .7rem; color: #fff; background: var(--color-primary); border-radius: 50%; }
+
+/* Slider arrows */
+.slider-nav { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; color: #fff; background: var(--color-primary); border: 0; border-radius: 50%; cursor: pointer; transition: var(--transition); }
+.slider-nav:hover { background: var(--color-primary-dark); }
+.slider-nav.swiper-button-disabled { opacity: .4; cursor: default; }
+.slider-nav-group { display: flex; gap: .75rem; }
+
+/* Footer social */
+.btn-social { padding: .45rem 1rem; font-size: .8rem; color: #fff; background: #FFFFFF1A; border-color: rgba(255,255,255,.6); }
+.btn-social:hover { background: #fff; color: var(--color-primary); }

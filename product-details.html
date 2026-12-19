@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>عنوان غذا | استودیو ذغالی</title>
+    <meta name="description" content="گوشت عالی، سس تند ویژه، هالاپینو، چدار - سفارش آنلاین از استودیو ذغالی.">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/components/buttons.css">
+    <link rel="stylesheet" href="assets/css/components/badge.css">
+    <link rel="stylesheet" href="assets/css/sections/header.css">
+    <link rel="stylesheet" href="assets/css/sections/order-flow.css">
+</head>
+<body class="flow-body flow-page--product" data-flow-page="product">
+
+<!-- SVG Sprite -->
+<svg xmlns="http://www.w3.org/2000/svg" hidden>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
+    <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.4 10.5a2 2 0 0 0 2 1.5h7.8a2 2 0 0 0 1.9-1.5L21 7H6"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.3 6.9 1-5 4.9 1.2 6.8-6.2-3.2-6.2 3.2L7 14.2l-5-4.9 6.9-1z"/></symbol>
+</svg>
+
+<!-- ================= Desktop Header (Matches home-page.html) ================= -->
+<header class="site-header d-none d-lg-block">
+    <div class="container">
+        <nav class="navbar navbar-expand-lg site-header__bar" aria-label="ناوبری اصلی">
+            <a class="navbar-brand site-header__logo" href="home-page.html">
+                <img src="assets/images/Logo-Header.png" alt="استودیو ذغالی" width="48" height="48">
+            </a>
+            <div class="d-flex align-items-center flex-grow-1 gap-3">
+                <ul class="navbar-nav site-header__nav">
+                    <li class="nav-item"><a class="nav-link" href="order-menu.html">منو</a></li>
+                    <li class="nav-item"><a class="nav-link" href="order-branch.html">لیست شعب</a></li>
+                    <li class="nav-item"><a class="nav-link" href="home-page.html#about">درباره استودیو ذغالی</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog-archive.html">مجله استودیو ذغالی</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">تماس با ما</a></li>
+                </ul>
+                <form class="search-box mx-auto" role="search">
+                    <svg class="icon"><use href="#i-search"/></svg>
+                    <input type="search" placeholder="جستجو کنید..." aria-label="جستجو">
+                </form>
+                <div class="d-flex gap-2">
+                    <a href="#" class="btn-square" aria-label="سبد خرید">
+                        <svg class="icon"><use href="#i-bag"/></svg>
+                        <span class="btn-square__count">۲</span>
+                    </a>
+                    <a href="dashboard.html" class="btn-square" aria-label="حساب کاربری">
+                        <svg class="icon"><use href="#i-user"/></svg>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- ================= Main: Product Details ================= -->
+<main class="product-page">
+    <div class="container">
+        <!-- مسیر صفحه (Breadcrumb) -->
+        <nav aria-label="مسیر صفحه">
+            <ol class="flow-breadcrumb">
+                <li><a href="home-page.html">خانه</a><svg class="icon flow-breadcrumb__sep"><use href="#i-chevron"/></svg></li>
+                <li><a href="order-menu.html">برگرها</a><svg class="icon flow-breadcrumb__sep"><use href="#i-chevron"/></svg></li>
+                <li aria-current="page">عنوان غذا</li>
+            </ol>
+        </nav>
+
+        <!-- کارت اصلی جزئیات محصول -->
+        <section class="product-detail-card" aria-labelledby="productTitle">
+            <!-- ستون راست (دسکتاپ) / شیت سفید پایین (موبایل) -->
+            <div class="product-detail-card__info">
+                <div class="product-detail-card__main-sheet">
+                    <span class="product-detail-card__handle" aria-hidden="true"></span>
+
+                    <div class="product-info__top">
+                        <h1 class="product-info__title" id="productTitle">عنوان غذا</h1>
+                        <span class="badge-pill badge-pill--yellow">اسپایسی</span>
+                    </div>
+
+                    <p class="product-info__desc">گوشت عالی، سس تند ویژه، هالاپینو، چدار</p>
+
+                    <!-- قیمت و کنترل تعداد -->
+                    <div class="product-buy__row">
+                        <div class="product-buy__price">۲۸۹,۰۰۰ <small>تومان</small></div>
+
+                        <div class="qty-stepper" aria-label="انتخاب تعداد">
+                            <button type="button" class="qty-stepper__btn" id="qtyPlus" aria-label="افزایش تعداد">
+                                <svg class="icon"><use href="#i-plus"/></svg>
+                            </button>
+                            <input class="qty-stepper__input" type="text" id="productQty" name="quantity" value="1" inputmode="numeric" readonly aria-label="تعداد">
+                            <button type="button" class="qty-stepper__btn" id="qtyMinus" aria-label="کاهش تعداد">
+                                <svg class="icon"><use href="#i-minus"/></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- دکمه افزودن به سبد خرید و لایک (یکسان در دسکتاپ و موبایل) -->
+                    <div class="product-buy__actions">
+                        <button type="button" class="product-add-btn">
+                            <svg class="icon"><use href="#i-cart"/></svg>
+                            افزودن به سبد خرید
+                        </button>
+                        <button type="button" class="product-like-btn" id="productLikeBtn" aria-label="افزودن به علاقه‌مندی‌ها" aria-pressed="false">
+                            <svg class="icon"><use href="#i-heart"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- بخش نظرات کاربران -->
+                <section class="product-reviews" aria-labelledby="reviewsHeading">
+                    <div class="product-reviews__head">
+                        <h2 class="product-reviews__title" id="reviewsHeading">نظرات کاربران</h2>
+                        <span class="product-reviews__count">(۲۴ نظر)</span>
+                    </div>
+
+                    <!-- حالت دارای نظر: اسلایدر Free Mode در دسکتاپ / لیست عمودی در موبایل -->
+                    <div class="product-reviews__layout">
+                        <div class="swiper product-reviews__swiper" id="productReviewsSwiper" dir="rtl">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide">
+                                    <article class="review-card">
+                                        <div class="review-card__top">
+                                            <div class="review-card__author">
+                                                <span class="review-card__name">امیر حسین</span>
+                                                <time class="review-card__date" datetime="2026-10-20">۲۸ مهر ۱۴۰۵</time>
+                                            </div>
+                                            <span class="review-card__stars" aria-label="امتیاز ۵ از ۵">
+                                                <svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg>
+                                            </span>
+                                            <span class="review-card__score-mob"><svg class="icon"><use href="#i-star"/></svg> ۵</span>
+                                        </div>
+                                        <p class="review-card__text">کیفیت عالی و طعم فوق‌العاده‌ای داشت، حتماً دوباره سفارش می‌دم.</p>
+                                        <div class="review-card__foot">
+                                            <span class="review-card__label">نظر مشتری</span>
+                                            <span class="review-card__tag">عنوان غذا</span>
+                                            <span class="review-card__tag">عنوان غذا</span>
+                                            <span class="review-card__tag">عنوان غذا</span>
+                                        </div>
+                                    </article>
+                                </div>
+
+                                <div class="swiper-slide">
+                                    <article class="review-card">
+                                        <div class="review-card__top">
+                                            <div class="review-card__author">
+                                                <span class="review-card__name">سارا کریمی</span>
+                                                <time class="review-card__date" datetime="2026-10-18">۲۶ مهر ۱۴۰۵</time>
+                                            </div>
+                                            <span class="review-card__stars" aria-label="امتیاز ۵ از ۵">
+                                                <svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg>
+                                            </span>
+                                            <span class="review-card__score-mob"><svg class="icon"><use href="#i-star"/></svg> ۵</span>
+                                        </div>
+                                        <p class="review-card__text">داغ و تازه به دستم رسید، سس تندش واقعاً خوش‌طعم بود.</p>
+                                        <div class="review-card__foot">
+                                            <span class="review-card__label">نظر مشتری</span>
+                                            <span class="review-card__tag">عنوان غذا</span>
+                                            <span class="review-card__tag">عنوان غذا</span>
+                                        </div>
+                                    </article>
+                                </div>
+
+                                <div class="swiper-slide">
+                                    <article class="review-card">
+                                        <div class="review-card__top">
+                                            <div class="review-card__author">
+                                                <span class="review-card__name">محمد رضایی</span>
+                                                <time class="review-card__date" datetime="2026-10-12">۲۰ مهر ۱۴۰۵</time>
+                                            </div>
+                                            <span class="review-card__stars" aria-label="امتیاز ۵ از ۵">
+                                                <svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg>
+                                            </span>
+                                            <span class="review-card__score-mob"><svg class="icon"><use href="#i-star"/></svg> ۵</span>
+                                        </div>
+                                        <p class="review-card__text">بسته‌بندی مرتب و گوشت آبدار؛ یکی از بهترین برگرهایی بود که خوردم.</p>
+                                        <div class="review-card__foot">
+                                            <span class="review-card__label">نظر مشتری</span>
+                                            <span class="review-card__tag">عنوان غذا</span>
+                                            <span class="review-card__tag">عنوان غذا</span>
+                                        </div>
+                                    </article>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- باکس میانگین امتیاز (دسکتاپ) -->
+                        <div class="reviews-score" aria-label="میانگین امتیاز ۵ از ۵">
+                            <span class="reviews-score__num">۵.۰</span>
+                            <span class="stars">
+                                <svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg>
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- حالت خالی نظرات (در وردپرس در بلوک else نمایش داده می‌شود؛ ارتفاع فشرده) -->
+                    <!-- <div class="product-reviews__empty">نظری ثبت نشده.</div> -->
+                </section>
+            </div>
+
+            <!-- ستون چپ (دسکتاپ) / هدر تصویری قرمز بالا (موبایل) -->
+            <div class="product-gallery">
+                <!-- نوار بالای موبایل (بازگشت و سبد خرید) -->
+                <div class="product-mobile-bar">
+                    <a href="order-menu.html" class="product-mobile-bar__back" aria-label="بازگشت به منو">
+                        <svg class="icon icon--flip"><use href="#i-arrow"/></svg>
+                    </a>
+                    <a href="#" class="product-mobile-bar__cart" aria-label="سبد خرید">
+                        <svg class="icon"><use href="#i-cart"/></svg>
+                        <span class="product-mobile-bar__badge">۲</span>
+                    </a>
+                </div>
+
+                <div class="product-gallery__stage">
+                    <img class="product-gallery__main" id="productMainImg" src="assets/images/Burger-1.png" alt="عنوان غذا" width="480" height="340">
+                </div>
+
+                <!-- تامبنیل‌های گالری (دسکتاپ) -->
+                <div class="product-gallery__thumbs" aria-label="تصاویر محصول">
+                    <button type="button" class="product-gallery__nav" id="galleryPrev" aria-label="تصویر قبلی">
+                        <svg class="icon icon--flip"><use href="#i-chevron"/></svg>
+                    </button>
+                    <div class="product-gallery__thumb-list">
+                        <button type="button" class="product-gallery__thumb is-active" data-src="assets/images/Burger-1.png" aria-label="تصویر ۱" aria-pressed="true">
+                            <img src="assets/images/Burger-1.png" alt="" width="72" height="64">
+                        </button>
+                        <button type="button" class="product-gallery__thumb" data-src="assets/images/Burger-2.png" aria-label="تصویر ۲" aria-pressed="false">
+                            <img src="assets/images/Burger-2.png" alt="" width="72" height="64">
+                        </button>
+                        <button type="button" class="product-gallery__thumb" data-src="assets/images/Burger-3.png" aria-label="تصویر ۳" aria-pressed="false">
+                            <img src="assets/images/Burger-3.png" alt="" width="72" height="64">
+                        </button>
+                    </div>
+                    <button type="button" class="product-gallery__nav" id="galleryNext" aria-label="تصویر بعدی">
+                        <svg class="icon"><use href="#i-chevron"/></svg>
+                    </button>
+                </div>
+
+                <!-- نوار شطرنجی پایین تصویر در موبایل -->
+                <span class="product-gallery__checker" aria-hidden="true"></span>
+            </div>
+        </section>
+    </div>
+</main>
+
+<!-- نوار پایین مشاهده سبد خرید (موبایل) -->
+<div class="product-mobile-cart">
+    <a href="#" class="product-mobile-cart__btn">
+        <span>مشاهده سبد خرید</span>
+        <span>۴۸۰.۰۰۰ تومان</span>
+    </a>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js"></script>
+<script src="assets/js/order-flow.js"></script>
+</body>
+</html>

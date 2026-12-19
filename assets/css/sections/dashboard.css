@@ -1,0 +1,22 @@
+.dashboard { padding-block: 1.5rem var(--section-gap); }
+.dashboard__main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1rem; align-content: start; }
+
+/* Welcome card: date | greeting | hanging sign */
+.welcome-card { position: relative; display: flex; align-items: center; gap: 1.25rem; min-height: 6.5rem; padding: 1rem 1.5rem; background: #fff; border: 1px solid #e8e8e8; border-radius: 1.25rem; }
+.date-box { padding: .9rem 1.8rem; text-align: center; background: #f1f3f8; border-radius: .9rem; }
+.date-box__day { display: block; font-size: 1rem; font-weight: 800; color: var(--color-primary); }
+.date-box__date { display: block; font-size: .8rem; font-weight: 700; }
+.welcome-card__title { margin: 0 0 .25rem; font-size: 1.5rem; font-weight: 800; }
+.welcome-card__text { margin: 0; font-size: .8rem; color: #444; }
+.welcome-card__sign { position: absolute; top: -.4rem; left: 1.5rem; width: 100px; height: auto; pointer-events: none; }
+.welcome-card__sign { transform-origin: 50% 4%;  animation: sign-swing 1.8s ease-in-out infinite alternate; }
+@keyframes sign-swing { from { transform: rotate(5deg); } to   { transform: rotate(-5deg); } }
+
+@media (prefers-reduced-motion: reduce) { .welcome-card__sign { animation: none; }  }
+
+@media (max-width: 575.98px) {
+  .welcome-card { flex-wrap: wrap; padding-bottom: 4.5rem; }
+  .welcome-card__sign { top: auto; bottom: .5rem; left: 1rem; width: 80px; }
+}
+
+.icon--mirror { transform: scaleX(-1); }

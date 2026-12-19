@@ -1,0 +1,47 @@
+:root {
+  --color-primary: #c42329;
+  --color-primary-dark: #a50f16;
+  --color-dark: #111;
+  --color-accent: #f5b335;
+  --color-white: #fff;
+  --color-text: #1b1b1b;
+  --color-muted: #6b6b6b;
+  --color-border: #d9d9d9;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+
+  --font-base: "Vazirmatn", Tahoma, sans-serif;
+  --transition: .2s ease;
+  --section-gap: clamp(2.5rem, 6vw, 5rem);
+}
+
+body { font-family: var(--font-base); color: var(--color-text); background: var(--color-white); overflow-x: clip }
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; height: auto; }
+ul { padding: 0; margin: 0; list-style: none; }
+
+.icon { width: 1em; height: 1em; flex: none; fill: none; stroke: currentColor; stroke-width: 2px; stroke-linecap: round; stroke-linejoin: round; font-size: 18px; }
+.icon--lg { width: 1.6em; height: 1.6em; }
+#i-star, .stars .icon, .testimonial-card__quote, .video-frame__play .icon { fill: currentColor; }
+
+.section-title { margin: 0; font-size: clamp(1.4rem, 3vw, 2rem); font-weight: 900; }
+.section-title--light { color: var(--color-white); }
+
+/* Checkerboard pattern (strip + footer frame) */
+.checker {
+  --sq: 20px;
+  background: conic-gradient(var(--color-white) 25%, var(--color-primary) 0 50%, var(--color-white) 0 75%, var(--color-primary) 0) 0 0 / calc(var(--sq) * 2) calc(var(--sq) * 2);
+}
+.checker-strip { height: calc(var(--sq) * 2); }
+
+:focus-visible { outline: 3px solid var(--color-accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+/* Icon direction helpers */
+.icon--fill { fill: currentColor; stroke: none; }
+.icon--down { rotate: 90deg; }
+.icon--flip { rotate: 180deg; }
+.icon--mirror { transform: scaleX(-1); }

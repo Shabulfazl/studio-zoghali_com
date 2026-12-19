@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>پیگیری سفارش | استودیو ذغالی</title>
+    <meta name="description" content="سفارش تحویل داده شد — ثبت امتیاز و نظر درباره سفارش در استودیو ذغالی.">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/components/buttons.css">
+    <link rel="stylesheet" href="assets/css/sections/header.css">
+    <link rel="stylesheet" href="assets/css/sections/order-flow.css">
+</head>
+<body class="flow-body flow-page--tracking" data-flow-page="tracking">
+
+<!-- SVG Sprite -->
+<svg xmlns="http://www.w3.org/2000/svg" hidden>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9.5 12 3l9 6.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-7h6v7"/></symbol>
+    <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 17v-5a8 8 0 0 1 16 0v5"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-spinner" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></symbol>
+    <symbol id="i-cloche" viewBox="0 0 24 24"><path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 8v3M10 8h4"/></symbol>
+    <symbol id="i-delivery" viewBox="0 0 24 24"><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/><path d="M9 17.5h6M17.5 15l-2-6H12M14 9h3l2 3v3M5 12h6v5.5"/></symbol>
+    <symbol id="i-package-check" viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3ZM4 7.5 12 12l8-4.5M12 12v9"/><path d="m14.5 15.5 2 2 3.5-3.5"/></symbol>
+    <symbol id="i-star-round" viewBox="0 0 24 24"><path d="M11.1 2.9a1 1 0 0 1 1.8 0l2.3 4.6a1 1 0 0 0 .8.6l5.1.7a1 1 0 0 1 .6 1.7l-3.7 3.6a1 1 0 0 0-.3.9l.9 5.1a1 1 0 0 1-1.5 1l-4.6-2.4a1 1 0 0 0-.9 0l-4.6 2.4a1 1 0 0 1-1.5-1l.9-5.1a1 1 0 0 0-.3-.9L2.3 10.5a1 1 0 0 1 .6-1.7l5.1-.7a1 1 0 0 0 .8-.6l2.3-4.6Z"/></symbol>
+</svg>
+
+<!-- ================= Desktop Header (Matches home-page.html) ================= -->
+<header class="site-header d-none d-lg-block">
+    <div class="container">
+        <nav class="navbar navbar-expand-lg site-header__bar" aria-label="ناوبری اصلی">
+            <a class="navbar-brand site-header__logo" href="home-page.html">
+                <img src="assets/images/Logo-Header.png" alt="استودیو ذغالی" width="48" height="48">
+            </a>
+            <div class="d-flex align-items-center flex-grow-1 gap-3">
+                <ul class="navbar-nav site-header__nav">
+                    <li class="nav-item"><a class="nav-link" href="order-menu.html">منو</a></li>
+                    <li class="nav-item"><a class="nav-link" href="order-branch.html">لیست شعب</a></li>
+                    <li class="nav-item"><a class="nav-link" href="home-page.html#about">درباره استودیو ذغالی</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog-archive.html">مجله استودیو ذغالی</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">تماس با ما</a></li>
+                </ul>
+                <form class="search-box mx-auto" role="search">
+                    <svg class="icon"><use href="#i-search"/></svg>
+                    <input type="search" placeholder="جستجو کنید..." aria-label="جستجو">
+                </form>
+                <div class="d-flex gap-2">
+                    <a href="order-cart.html" class="btn-square" aria-label="سبد خرید">
+                        <svg class="icon"><use href="#i-bag"/></svg>
+                        <span class="btn-square__count">۲</span>
+                    </a>
+                    <a href="dashboard.html" class="btn-square" aria-label="حساب کاربری">
+                        <svg class="icon"><use href="#i-user"/></svg>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- ================= Mobile Header ================= -->
+<header class="track-mobile-header">
+    <div class="track-mobile-header__start">
+        <a class="flow-header__back" href="home-page.html" aria-label="بازگشت">
+            <svg class="icon icon--flip"><use href="#i-arrow"/></svg>
+        </a>
+        <h1 class="track-mobile-header__title">پیگیری سفارش</h1>
+    </div>
+
+    <a href="tel:002001002" class="flow-support-btn" aria-label="تماس با پشتیبانی">
+        <svg class="icon"><use href="#i-headset"/></svg>
+        <span class="flow-support-btn__text">پشتیبانی</span>
+    </a>
+</header>
+
+<!-- ================= Main: Order Tracking (Delivered & Rating) ================= -->
+<main class="checkout-page">
+    <div class="container">
+        <!-- نوار بالای دسکتاپ: مسیر صفحه + دکمه تماس با پشتیبانی -->
+        <div class="flow-head-bar">
+            <nav aria-label="مسیر صفحه">
+                <ol class="flow-breadcrumb">
+                    <li><a href="home-page.html">خانه</a><svg class="icon flow-breadcrumb__sep"><use href="#i-chevron"/></svg></li>
+                    <li><a href="orders.html">سفارش‌ها</a><svg class="icon flow-breadcrumb__sep"><use href="#i-chevron"/></svg></li>
+                    <li aria-current="page">پیگیری سفارش</li>
+                </ol>
+            </nav>
+
+            <a href="tel:002001002" class="flow-support-btn" aria-label="تماس با پشتیبانی">
+                <svg class="icon"><use href="#i-headset"/></svg>
+                <span class="flow-support-btn__text">پشتیبانی</span>
+            </a>
+        </div>
+
+        <div class="track-layout">
+            <!-- ستون راست: تایم‌لاین کامل + پیام تحویل + کاراکتر + فرم ثبت امتیاز و نظر -->
+            <div class="track-col">
+                <section class="track-card" aria-label="سفارش تحویل داده شده و ثبت امتیاز">
+                    <!-- تایم‌لاین ۴ مرحله‌ای (مراحل ۱ تا ۳ تکمیل‌شده، مرحله ۴ فعال) -->
+                    <ol class="track-steps track-steps--delivered">
+                        <li class="track-step is-done">
+                            <span class="track-step__icon">
+                                <svg class="icon d-none d-lg-block"><use href="#i-check"/></svg>
+                                <svg class="icon d-lg-none"><use href="#i-spinner"/></svg>
+                            </span>
+                            <span class="track-step__label">در انتظار تایید</span>
+                        </li>
+                        <li class="track-step is-done">
+                            <span class="track-step__icon"><svg class="icon"><use href="#i-cloche"/></svg></span>
+                            <span class="track-step__label">در حال آماده‌سازی</span>
+                        </li>
+                        <li class="track-step is-done">
+                            <span class="track-step__icon"><svg class="icon"><use href="#i-delivery"/></svg></span>
+                            <span class="track-step__label">در مسیر</span>
+                        </li>
+                        <li class="track-step is-current" aria-current="step">
+                            <span class="track-step__icon"><svg class="icon"><use href="#i-package-check"/></svg></span>
+                            <span class="track-step__label">تحویل شده</span>
+                        </li>
+                    </ol>
+
+                    <!-- بخش تحویل موفق و ثبت امتیاز -->
+                    <div class="flow-delivered">
+                        <div class="flow-delivered__head">
+                            <h2 class="flow-delivered__title">سفارش شما با موفقیت تحویل داده شد.</h2>
+                            <p class="flow-delivered__sub">امیدواریم از سفارش خود لذت برده باشید</p>
+                        </div>
+
+                        <img class="flow-delivered__art" src="assets/images/tracking-delivered.png" alt="سفارش با موفقیت تحویل داده شد" width="300" height="240">
+
+                        <!-- کارت ثبت امتیاز و نظر (با کلیک روی هر ستاره، کادر نوشتن نظر هم باز می‌شود) -->
+                        <div class="flow-rating" data-flow-rating>
+                            <form class="flow-rating__inner" method="post" action="">
+                                <p class="flow-rating__prompt">لطفا تجربه سفارش خود را ثبت کنید.</p>
+
+                                <div class="flow-stars" role="radiogroup" aria-label="امتیاز به سفارش از ۱ تا ۵">
+                                    <button type="button" class="flow-star is-filled" data-value="1" role="radio" aria-checked="false" aria-label="۱ ستاره"><svg><use href="#i-star-round"/></svg></button>
+                                    <button type="button" class="flow-star is-filled" data-value="2" role="radio" aria-checked="true" aria-label="۲ ستاره"><svg><use href="#i-star-round"/></svg></button>
+                                    <button type="button" class="flow-star" data-value="3" role="radio" aria-checked="false" aria-label="۳ ستاره"><svg><use href="#i-star-round"/></svg></button>
+                                    <button type="button" class="flow-star" data-value="4" role="radio" aria-checked="false" aria-label="۴ ستاره"><svg><use href="#i-star-round"/></svg></button>
+                                    <button type="button" class="flow-star" data-value="5" role="radio" aria-checked="false" aria-label="۵ ستاره"><svg><use href="#i-star-round"/></svg></button>
+                                </div>
+
+                                <input type="hidden" name="rating" value="2">
+
+                                <div class="flow-rating__extra" hidden>
+                                    <textarea class="flow-rating__textarea" name="review_comment" placeholder="نظر خود را درباره کیفیت غذا و ارسال بنویسید (اختیاری)..."></textarea>
+                                    <button type="submit" class="flow-btn flow-btn--primary flow-rating__submit">ثبت امتیاز و نظر</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- ستون چپ: جزئیات سفارش و خلاصه پرداخت -->
+            <aside class="track-summary track-summary--split" aria-label="جزئیات و خلاصه پرداخت">
+                <section class="track-summary__section" aria-labelledby="trackItemsTitle">
+                    <h2 class="track-summary__title" id="trackItemsTitle">جزئیات سفارش</h2>
+
+                    <div class="track-items flow-track-items-divided">
+                        <article class="track-item">
+                            <div class="track-item__thumb">
+                                <img src="assets/images/Burger-1.png" alt="برگر ویژه ذغالی" width="76" height="74">
+                            </div>
+                            <div class="track-item__info">
+                                <h3 class="track-item__name">برگر ویژه ذغالی</h3>
+                                <p class="track-item__desc">گوشت ۱۲۰ گرمی، گوجه، سبزیجات تازه</p>
+                                <span class="track-item__price">۲۸۹,۰۰۰ تومان</span>
+                            </div>
+                            <span class="flow-qty-badge">1 ×</span>
+                        </article>
+
+                        <article class="track-item">
+                            <div class="track-item__thumb">
+                                <img src="assets/images/Burger-2.png" alt="چیزبرگر کلاسیک" width="76" height="74">
+                            </div>
+                            <div class="track-item__info">
+                                <h3 class="track-item__name">چیزبرگر کلاسیک</h3>
+                                <p class="track-item__desc">گوشت ۱۲۰ گرمی، پنیر چدار، کاهو</p>
+                                <span class="track-item__price">۲۸۹,۰۰۰ تومان</span>
+                            </div>
+                            <span class="flow-qty-badge">1 ×</span>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="track-summary__section" aria-labelledby="trackSummaryTitle">
+                    <h2 class="track-summary__title" id="trackSummaryTitle">خلاصه پرداخت</h2>
+
+                    <div class="cart-summary__rows">
+                        <div class="cart-summary__row">
+                            <span class="cart-summary__label">جمع محصولات</span>
+                            <span class="cart-summary__val">۲,۰۰۰,۰۰۰ تومان</span>
+                        </div>
+                        <div class="cart-summary__row">
+                            <span class="cart-summary__label">هزینه ارسال</span>
+                            <span class="cart-summary__val">۲۰۰,۰۰۰ تومان</span>
+                        </div>
+                        <div class="cart-summary__row">
+                            <span class="cart-summary__label">تخفیف سفارش</span>
+                            <span class="cart-summary__val cart-summary__val--discount">۲,۰۰۰,۰۰۰ تومان (۵٪)</span>
+                        </div>
+                        <div class="cart-summary__row">
+                            <span class="cart-summary__label">مبلغ قابل پرداخت</span>
+                            <div class="cart-summary__payable">
+                                <span class="cart-summary__old">۱۲,۰۰۰,۰۰۰</span>
+                                <span class="cart-summary__final">۱۰,۰۰۰,۰۰۰ تومان</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="track-actions track-actions--single">
+                        <a href="home-page.html" class="flow-btn flow-btn--primary">
+                            <svg class="icon"><use href="#i-home"/></svg>
+                            <span>بازگشت به خانه</span>
+                        </a>
+                    </div>
+                </section>
+            </aside>
+        </div>
+    </div>
+</main>
+
+<!-- نوار دکمه ثابت پایین موبایل -->
+<div class="track-mobile-actions track-mobile-actions--single">
+    <a href="home-page.html" class="flow-btn flow-btn--primary">بازگشت به خانه</a>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="assets/js/order-flow.js"></script>
+</body>
+</html>

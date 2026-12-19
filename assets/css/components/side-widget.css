@@ -1,0 +1,27 @@
+.side-widget { padding: .65rem; background: #fff; border: 1px solid #e6e6e6; border-radius: 1.75rem; box-shadow: 0 0 10px 4px #d9d9d982; }
+.side-widget__head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; width: 100%; padding: 1.3rem 1rem; font: 700 .78rem var(--font-base); color: #fff; text-align: right; background: var(--color-primary); border: 0; border-radius: 1.1rem; }
+
+/* Category accordion */
+.cat-list { margin-top: .4rem; }
+.cat-list__btn { display: flex; align-items: center; justify-content: space-between; width: 100%; padding: .8rem 1rem; font: 600 .75rem var(--font-base); text-align: right; background: none; border: 0; }
+.cat-list__btn .icon { color: #aaa; rotate: 90deg; transition: rotate var(--transition); }
+.cat-list__btn[aria-expanded="true"] .icon { color: var(--color-primary); rotate: -90deg; }
+.cat-list > li + li { border-top: 1px solid #eee; }
+.cat-list__sub { padding: 0 1.5rem .5rem; }
+.cat-list__sub a { display: block; padding: .4rem 0; font-size: .72rem; }
+.cat-list__sub a:hover, .cat-list__sub .is-active a { color: var(--color-primary); }
+
+/* Table of contents */
+.toc .side-widget__head { justify-content: center; padding-block: 1.25rem; text-align: center; }
+.toc__list { margin: .5rem 1rem 0; }
+.toc__list a { display: block; padding: 1.2rem .35rem; font-size: .78rem; border-bottom: 1px solid #e6e6e6; }
+.toc__list li:last-child a { border-bottom: 0; }
+.toc__list .is-active a, .toc__list a:hover { color: var(--color-primary); }
+
+/* Vertical promo (sidebar) */
+.promo-card--vertical { flex-direction: column; min-height: 0; padding: 1.75rem 1.25rem 1.5rem; text-align: center; border-radius: 1.75rem; background-color: var(--color-primary) }
+.promo-card--vertical .promo-card__body { max-width: 100%; align-items: center; }
+.promo-card--vertical .promo-card__title { margin-bottom: .9rem; font-size: 1.45rem; font-weight: 900; line-height: 1.7; color: var(--color-white)}
+.promo-card--vertical .promo-card__text { font-weight: 700; color: var(--color-white)}
+.promo-card--vertical .btn-dark-brand { padding: .6rem 1.4rem; font-size: .9rem; }
+.promo-card--vertical .promo-card__img { position: static; width: 92%; max-width: 100%; height: auto; margin-top: 1.5rem; }

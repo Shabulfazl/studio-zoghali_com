@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>سبد خرید | استودیو ذغالی</title>
+    <meta name="description" content="بررسی اقلام سبد خرید و ادامه ثبت سفارش آنلاین در استودیو ذغالی.">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/components/buttons.css">
+    <link rel="stylesheet" href="assets/css/components/badge.css">
+    <link rel="stylesheet" href="assets/css/components/product-card.css">
+    <link rel="stylesheet" href="assets/css/sections/order-flow.css">
+</head>
+<body class="flow-body flow-page--cart" data-flow-page="cart">
+
+<!-- SVG Sprite -->
+<svg xmlns="http://www.w3.org/2000/svg" hidden>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
+</svg>
+
+<div class="flow-shell">
+    <!-- هدر سبد خرید -->
+    <header class="flow-header flow-header--cart">
+        <div class="flow-header__start">
+            <a class="flow-header__back" href="order-menu.html" aria-label="بازگشت به منو">
+                <svg class="icon icon--flip"><use href="#i-arrow"/></svg>
+            </a>
+            <h1 class="flow-header__title">سبد خرید</h1>
+            <span class="flow-header__count">۲ کالا</span>
+        </div>
+
+        <button type="button" class="cart-clear-btn" aria-label="خالی کردن سبد خرید">
+            <svg class="icon"><use href="#i-trash"/></svg>
+            <span>خالی کردن سبد</span>
+        </button>
+    </header>
+
+    <!-- بدنه اصلی سبد خرید -->
+    <main class="cart-layout">
+        <!-- ستون راست (دسکتاپ) / بخش بالایی (موبایل) -->
+        <div class="cart-main">
+            <!-- لیست اقلام سبد خرید -->
+            <section class="cart-items" aria-label="محصولات سبد خرید">
+                <article class="cart-item">
+                    <a href="product-details.html" class="cart-item__media">
+                        <img src="assets/images/Burger-1.png" alt="عنوان محصول" width="112" height="106">
+                    </a>
+                    <div class="cart-item__body">
+                        <div class="cart-item__top">
+                            <h2 class="cart-item__title"><a href="product-details.html">عنوان محصول</a></h2>
+                            <p class="cart-item__desc">گوشت ۱۲۰ گرمی، گوجه، سبزیجات تازه</p>
+                        </div>
+                        <div class="cart-item__foot">
+                            <span class="cart-item__price">۲۸۹,۰۰۰ <small>تومان</small></span>
+                            <div class="qty-stepper" aria-label="تعداد محصول">
+                                <button type="button" class="qty-stepper__btn js-cart-qty-plus" aria-label="افزایش تعداد"><svg class="icon"><use href="#i-plus"/></svg></button>
+                                <input class="qty-stepper__input" type="text" name="cart_qty[]" value="1" size="1" inputmode="numeric" readonly aria-label="تعداد">
+                                <button type="button" class="qty-stepper__btn js-cart-qty-minus" aria-label="کاهش تعداد"><svg class="icon"><use href="#i-minus"/></svg></button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="cart-item">
+                    <a href="product-details.html" class="cart-item__media">
+                        <img src="assets/images/Burger-2.png" alt="عنوان محصول" width="112" height="106">
+                    </a>
+                    <div class="cart-item__body">
+                        <div class="cart-item__top">
+                            <h2 class="cart-item__title"><a href="product-details.html">عنوان محصول</a></h2>
+                            <p class="cart-item__desc">گوشت ۱۲۰ گرمی، گوجه، سبزیجات تازه</p>
+                        </div>
+                        <div class="cart-item__foot">
+                            <span class="cart-item__price">۲۸۹,۰۰۰ <small>تومان</small></span>
+                            <div class="qty-stepper" aria-label="تعداد محصول">
+                                <button type="button" class="qty-stepper__btn js-cart-qty-plus" aria-label="افزایش تعداد"><svg class="icon"><use href="#i-plus"/></svg></button>
+                                <input class="qty-stepper__input" type="text" name="cart_qty[]" value="1" size="1" inputmode="numeric" readonly aria-label="تعداد">
+                                <button type="button" class="qty-stepper__btn js-cart-qty-minus" aria-label="کاهش تعداد"><svg class="icon"><use href="#i-minus"/></svg></button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </section>
+
+            <!-- محصولات پیشنهادی (همساز با کامپوننت product-card.css و badge.css) -->
+            <section class="cart-suggested" aria-labelledby="suggestedTitle">
+                <div class="cart-suggested__head">
+                    <h2 class="cart-suggested__title" id="suggestedTitle">محصولات پیشنهادی</h2>
+                    <div class="cart-suggested__nav">
+                        <button type="button" class="cart-suggested__arrow" id="cartSugPrev" aria-label="قبلی">
+                            <svg class="icon icon--flip"><use href="#i-chevron"/></svg>
+                        </button>
+                        <button type="button" class="cart-suggested__arrow" id="cartSugNext" aria-label="بعدی">
+                            <svg class="icon"><use href="#i-chevron"/></svg>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="swiper cart-suggested__swiper" id="cartSuggestedSwiper" dir="rtl">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide">
+                            <article class="product-card">
+                                <span class="badge-pill badge-pill--yellow">اسپایسی</span>
+                                <a href="product-details.html" class="product-card__media"><img src="assets/images/Burger-3.png" alt="عنوان محصول" width="480" height="340" loading="lazy"></a>
+                                <div class="product-card__body">
+                                    <h3 class="product-card__title"><a href="product-details.html">عنوان محصول</a></h3>
+                                    <p class="product-card__desc">گوشت عالی، سس تند ویژه، هالاپینو، چدار</p>
+                                    <div class="product-card__footer">
+                                        <span class="product-card__price">۳۱۹,۰۰۰ <small>تومان</small></span>
+                                        <button type="button" class="btn-icon" aria-label="افزودن به سبد"><svg class="icon"><use href="#i-plus"/></svg></button>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="swiper-slide">
+                            <article class="product-card">
+                                <span class="badge-pill badge-pill--dark">جدید</span>
+                                <a href="product-details.html" class="product-card__media"><img src="assets/images/Burger-1.png" alt="عنوان محصول" width="480" height="340" loading="lazy"></a>
+                                <div class="product-card__body">
+                                    <h3 class="product-card__title"><a href="product-details.html">عنوان محصول</a></h3>
+                                    <p class="product-card__desc">گوشت ۱۲۰ گرمی، گوجه، سبزیجات تازه</p>
+                                    <div class="product-card__footer">
+                                        <span class="product-card__price">۲۸۹,۰۰۰ <small>تومان</small></span>
+                                        <button type="button" class="btn-icon" aria-label="افزودن به سبد"><svg class="icon"><use href="#i-plus"/></svg></button>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="swiper-slide">
+                            <article class="product-card">
+                                <span class="badge-pill badge-pill--light">پرفروش</span>
+                                <a href="product-details.html" class="product-card__media"><img src="assets/images/Burger-4.png" alt="عنوان محصول" width="480" height="340" loading="lazy"></a>
+                                <div class="product-card__body">
+                                    <h3 class="product-card__title"><a href="product-details.html">عنوان محصول</a></h3>
+                                    <p class="product-card__desc">گوشت ۱۲۰ گرمی، گوجه، سبزیجات تازه</p>
+                                    <div class="product-card__footer">
+                                        <span class="product-card__price">۲۸۹,۰۰۰ <small>تومان</small></span>
+                                        <button type="button" class="btn-icon" aria-label="افزودن به سبد"><svg class="icon"><use href="#i-plus"/></svg></button>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+
+                        <div class="swiper-slide">
+                            <article class="product-card">
+                                <span class="badge-pill badge-pill--light">پرفروش</span>
+                                <a href="product-details.html" class="product-card__media"><img src="assets/images/Delster-1.png" alt="دلستر کلاسیک" width="480" height="340" loading="lazy"></a>
+                                <div class="product-card__body">
+                                    <h3 class="product-card__title"><a href="product-details.html">دلستر کلاسیک</a></h3>
+                                    <p class="product-card__desc">بطری خنک ۳۲۰ میلی‌لیتر</p>
+                                    <div class="product-card__footer">
+                                        <span class="product-card__price">۶۰,۰۰۰ <small>تومان</small></span>
+                                        <button type="button" class="btn-icon" aria-label="افزودن به سبد"><svg class="icon"><use href="#i-plus"/></svg></button>
+                                    </div>
+                                </div>
+                            </article>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- توضیحات روی سفارش -->
+            <section class="cart-note" aria-labelledby="orderNoteLabel">
+                <label class="cart-note__title" id="orderNoteLabel" for="orderNote">توضیحات روی سفارش</label>
+                <textarea class="cart-note__input" id="orderNote" name="order_comments" placeholder="اگر سفارشتان نیاز به توضیحات دارد اینجا بنویسید."></textarea>
+            </section>
+        </div>
+
+        <!-- ستون چپ (سایدبار چسبان دسکتاپ) / کارت فاکتور پایین (موبایل) -->
+        <aside class="cart-aside" aria-label="خلاصه فاکتور سفارش">
+            <section class="cart-summary">
+                <h2 class="cart-summary__title">جزئیات پرداخت</h2>
+
+                <div class="cart-summary__rows">
+                    <div class="cart-summary__row">
+                        <span class="cart-summary__label">جمع محصولات</span>
+                        <span class="cart-summary__val">۲,۰۰۰,۰۰۰ تومان</span>
+                    </div>
+                    <div class="cart-summary__row">
+                        <span class="cart-summary__label">تخفیف سفارش</span>
+                        <span class="cart-summary__val cart-summary__val--discount">۲,۰۰۰,۰۰۰ تومان (۵٪)</span>
+                    </div>
+                    <div class="cart-summary__row">
+                        <span class="cart-summary__label">مبلغ قابل پرداخت</span>
+                        <div class="cart-summary__payable">
+                            <span class="cart-summary__old">۱۲,۰۰۰,۰۰۰</span>
+                            <span class="cart-summary__final">۱۰,۰۰۰,۰۰۰ تومان</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- دکمه‌های دسکتاپ -->
+                <div class="cart-summary__actions">
+                    <a href="order-checkout.html" class="flow-cta">
+                        ادامه ثبت سفارش
+                        <svg class="icon"><use href="#i-arrow"/></svg>
+                    </a>
+                    <a href="order-menu.html" class="cart-summary__back">بازگشت و افزودن غذای بیشتر</a>
+                </div>
+            </section>
+        </aside>
+    </main>
+
+    <!-- حالت سبد خرید خالی (برای بلوک else در وردپرس)
+    <section class="cart-empty" aria-label="سبد خرید خالی">
+        <span class="cart-empty__icon"><svg class="icon"><use href="#i-bag"/></svg></span>
+        <h2 class="cart-empty__title">سبد خرید شما خالی است</h2>
+        <p class="cart-empty__desc">هنوز غذایی به سبد خرید اضافه نکرده‌اید؛ از منوی شعبه انتخاب کنید.</p>
+        <a href="order-menu.html" class="status-btn status-btn--primary">مشاهده منو</a>
+    </section>
+    -->
+</div>
+
+<!-- نوار پایین موبایل -->
+<div class="cart-mobile-bar">
+    <a href="order-checkout.html" class="cart-mobile-bar__btn">
+        <span>ادامه ثبت سفارش</span>
+        <span>۴۸۰.۰۰۰ تومان</span>
+    </a>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js"></script>
+<script src="assets/js/order-flow.js"></script>
+</body>
+</html>

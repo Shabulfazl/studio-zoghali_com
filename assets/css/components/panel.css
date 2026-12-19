@@ -1,0 +1,6 @@
+/* Generic bordered card used across the profile pages */
+.panel { height: 100%; padding: 1.25rem; background: #fff; border: 1px solid #e8e8e8; border-radius: 1.25rem; }
+.panel__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
+.panel__title { margin: 0; font-size: .95rem; font-weight: 800; }
+.panel__link { display: inline-flex; align-items: center; gap: .35rem; font-size: .75rem; font-weight: 700; color: var(--color-primary); }
+.panel__link:hover { color: var(--color-primary-dark); }

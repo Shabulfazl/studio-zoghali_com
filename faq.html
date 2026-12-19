@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>سوالات متداول | استودیو ذغالی</title>
+    <meta name="description" content="پاسخ پرسش‌های متداول مشتریان درباره ثبت سفارش، ارسال و شعب استودیو ذغالی.">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/components/buttons.css">
+    <link rel="stylesheet" href="assets/css/components/page-hero.css">
+    <link rel="stylesheet" href="assets/css/components/faq.css">
+    <link rel="stylesheet" href="assets/css/sections/header.css">
+    <link rel="stylesheet" href="assets/css/sections/footer.css">
+    <link rel="stylesheet" href="assets/css/sections/faq-page.css">
+</head>
+<body>
+
+<!-- SVG Sprite -->
+<svg xmlns="http://www.w3.org/2000/svg" hidden>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l1.9-5.5A8.4 8.4 0 1 1 21 11.5z"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.4a4 4 0 1 1-7.9 1.2 4 4 0 0 1 7.9-1.2zM17.5 6.5h.01"/></symbol>
+</svg>
+
+<!-- ================= Header ================= -->
+<header class="site-header">
+    <div class="container">
+        <nav class="navbar navbar-expand-lg site-header__bar" aria-label="ناوبری اصلی">
+            <a class="navbar-brand site-header__logo" href="home-page.html"><img src="assets/images/Logo-Header.png" alt="استودیو ذغالی" width="48" height="48"></a>
+            <button class="site-header__toggle d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mainMenu" aria-controls="mainMenu" aria-label="باز کردن منو">
+                <svg class="icon icon--lg"><use href="#i-menu"/></svg>
+            </button>
+            <div class="offcanvas-lg offcanvas-end flex-lg-grow-1 align-items-lg-center" tabindex="-1" id="mainMenu" aria-label="منو">
+                <div class="offcanvas-header d-lg-none">
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#mainMenu" aria-label="بستن"></button>
+                </div>
+                <div class="offcanvas-body d-lg-flex align-items-lg-center flex-grow-1 gap-3">
+                    <ul class="navbar-nav site-header__nav">
+                        <li class="nav-item"><a class="nav-link" href="order-menu.html">منو</a></li>
+                        <li class="nav-item"><a class="nav-link" href="order-branch.html">لیست شعب</a></li>
+                        <li class="nav-item"><a class="nav-link" href="home-page.html#about">درباره استودیو ذغالی</a></li>
+                        <li class="nav-item"><a class="nav-link" href="blog-archive.html">مجله استودیو ذغالی</a></li>
+                        <li class="nav-item"><a class="nav-link" href="contact.html">تماس با ما</a></li>
+                    </ul>
+                    <form class="search-box mx-lg-auto my-3 my-lg-0" role="search">
+                        <svg class="icon"><use href="#i-search"/></svg>
+                        <input type="search" placeholder="جستجو کنید..." aria-label="جستجو">
+                    </form>
+                    <div class="d-flex gap-2">
+                        <a href="order-cart.html" class="btn-square" aria-label="سبد خرید"><svg class="icon"><use href="#i-bag"/></svg><span class="btn-square__count">۲</span></a>
+                        <a href="dashboard.html" class="btn-square" aria-label="حساب کاربری"><svg class="icon"><use href="#i-user"/></svg></a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<main>
+    <!-- هیرو صفحه سوالات متداول -->
+    <section class="page-hero page-hero--overlap checker-side checker-side--right">
+        <div class="container">
+            <nav aria-label="مسیر صفحه">
+                <ol class="breadcrumb-brand">
+                    <li><a href="home-page.html">صفحه اصلی</a></li>
+                    <li aria-current="page">سوالات متداول</li>
+                </ol>
+            </nav>
+            <h1 class="page-hero__title">سوالات متداول</h1>
+            <p class="page-hero__sub" lang="en">FAQ</p>
+            <p class="page-hero__text">پاسخ رایج‌ترین پرسش‌ها درباره نحوه ثبت سفارش آنلاین، زمان ارسال، پرداخت و استفاده از کدهای تخفیف استودیو ذغالی را در دسته‌بندی‌های زیر مشاهده کنید.</p>
+        </div>
+    </section>
+
+    <!-- اسلایدر دسته‌بندی‌ها و لیست آکاردئون -->
+    <section class="faq-page-body" aria-label="دسته‌بندی و لیست سوالات متداول">
+        <div class="container">
+            <!-- اسلایدر دسته‌بندی‌ها -->
+            <div class="faq-cats">
+                <div class="swiper faq-cats__swiper" id="faqCatSwiper" dir="rtl">
+                    <div class="swiper-wrapper" role="tablist" aria-label="دسته‌بندی سوالات">
+                        <div class="swiper-slide">
+                            <button type="button" class="faq-cat-btn" role="tab" aria-selected="false" data-faq-target="#faqCat1">عنوان شماره یک</button>
+                        </div>
+                        <div class="swiper-slide">
+                            <button type="button" class="faq-cat-btn is-active" role="tab" aria-selected="true" data-faq-target="#faqCat2">عنوان شماره دو</button>
+                        </div>
+                        <div class="swiper-slide">
+                            <button type="button" class="faq-cat-btn" role="tab" aria-selected="false" data-faq-target="#faqCat3">عنوان شماره سه</button>
+                        </div>
+                        <div class="swiper-slide">
+                            <button type="button" class="faq-cat-btn" role="tab" aria-selected="false" data-faq-target="#faqCat4">عنوان شماره چهار</button>
+                        </div>
+                        <div class="swiper-slide">
+                            <button type="button" class="faq-cat-btn" role="tab" aria-selected="false" data-faq-target="#faqCat5">عنوان شماره پنج</button>
+                        </div>
+                    </div>
+                </div>
+                <div class="faq-cats__dots" id="faqCatDots"></div>
+            </div>
+
+            <!-- پنل دسته‌بندی ۱ -->
+            <div class="faq-panel" id="faqCat1" role="tabpanel">
+                <div class="faq" id="faqAcc1">
+                    <div class="faq__item">
+                        <h2 class="faq__head"><button class="faq__btn" type="button" data-bs-toggle="collapse" data-bs-target="#f1q1" aria-expanded="true" aria-controls="f1q1">
+                            <span class="faq__num">۰۱</span><span class="faq__q">چگونه می‌توانم از استودیو ذغالی سفارش آنلاین ثبت کنم؟</span><svg class="icon faq__chev"><use href="#i-chevron"/></svg>
+                        </button></h2>
+                        <div id="f1q1" class="collapse show" data-bs-parent="#faqAcc1"><div class="faq__a">ابتدا شعبه نزدیک به خود را انتخاب کنید، غذاهای دلخواهتان را به سبد خرید اضافه کرده و پس از انتخاب آدرس، پرداخت را به‌صورت آنلاین انجام دهید.</div></div>
+                    </div>
+                    <div class="faq__item">
+                        <h2 class="faq__head"><button class="faq__btn" type="button" data-bs-toggle="collapse" data-bs-target="#f1q2" aria-expanded="false" aria-controls="f1q2">
+                            <span class="faq__num">۰۲</span><span class="faq__q">آیا امکان ثبت سفارش بدون ساخت حساب کاربری وجود دارد؟</span><svg class="icon faq__chev"><use href="#i-chevron"/></svg>
+                        </button></h2>
+                        <div id="f1q2" class="collapse" data-bs-parent="#faqAcc1"><div class="faq__a">برای پیگیری لحظه‌ای وضعیت سفارش و ثبت آدرس‌های پرتکرار، ورود سریع با شماره تلفن همراه و کد تایید پیامکی انجام می‌شود.</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- پنل دسته‌بندی ۲ (فعال پیش‌فرض مطابق طرح) -->
+            <div class="faq-panel is-active" id="faqCat2" role="tabpanel">
+                <div class="faq" id="faqAcc2">
+                    <div class="faq__item">
+                        <h2 class="faq__head"><button class="faq__btn" type="button" data-bs-toggle="collapse" data-bs-target="#f2q1" aria-expanded="false" aria-controls="f2q1">
+                            <span class="faq__num">۰۱</span><span class="faq__q">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است.</span><svg class="icon faq__chev"><use href="#i-chevron"/></svg>
+                        </button></h2>
+                        <div id="f2q1" class="collapse" data-bs-parent="#faqAcc2"><div class="faq__a">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است. چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است.</div></div>
+                    </div>
+                    <div class="faq__item">
+                        <h2 class="faq__head"><button class="faq__btn" type="button" data-bs-toggle="collapse" data-bs-target="#f2q2" aria-expanded="true" aria-controls="f2q2">
+                            <span class="faq__num">۰۲</span><span class="faq__q">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است.</span><svg class="icon faq__chev"><use href="#i-chevron"/></svg>
+                        </button></h2>
+                        <div id="f2q2" class="collapse show" data-bs-parent="#faqAcc2"><div class="faq__a">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است. چاپگرها و متون بلکه روزنامه و مجله در ستون و سطرآنچنان که لازم است و برای شرایط فعلی تکنولوژی مورد نیاز و کاربردهای متنوع با هدف بهبود ابزارهای کاربردی می‌باشد.</div></div>
+                    </div>
+                    <div class="faq__item">
+                        <h2 class="faq__head"><button class="faq__btn" type="button" data-bs-toggle="collapse" data-bs-target="#f2q3" aria-expanded="false" aria-controls="f2q3">
+                            <span class="faq__num">۰۳</span><span class="faq__q">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است.</span><svg class="icon faq__chev"><use href="#i-chevron"/></svg>
+                        </button></h2>
+                        <div id="f2q3" class="collapse" data-bs-parent="#faqAcc2"><div class="faq__a">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است.</div></div>
+                    </div>
+                    <div class="faq__item">
+                        <h2 class="faq__head"><button class="faq__btn" type="button" data-bs-toggle="collapse" data-bs-target="#f2q4" aria-expanded="false" aria-controls="f2q4">
+                            <span class="faq__num">۰۴</span><span class="faq__q">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است.</span><svg class="icon faq__chev"><use href="#i-chevron"/></svg>
+                        </button></h2>
+                        <div id="f2q4" class="collapse" data-bs-parent="#faqAcc2"><div class="faq__a">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است.</div></div>
+                    </div>
+                    <div class="faq__item">
+                        <h2 class="faq__head"><button class="faq__btn" type="button" data-bs-toggle="collapse" data-bs-target="#f2q5" aria-expanded="false" aria-controls="f2q5">
+                            <span class="faq__num">۰۵</span><span class="faq__q">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است.</span><svg class="icon faq__chev"><use href="#i-chevron"/></svg>
+                        </button></h2>
+                        <div id="f2q5" class="collapse" data-bs-parent="#faqAcc2"><div class="faq__a">لورم ایپسوم متن ساختگی با تولید سادگی نامفهوم از صنعت چاپ و با استفاده از طراحان گرافیک است.</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- پنل‌های دسته‌بندی ۳، ۴ و ۵ (آماده لوپ وردپرس) -->
+            <div class="faq-panel" id="faqCat3" role="tabpanel">
+                <div class="faq" id="faqAcc3">
+                    <div class="faq__item">
+                        <h2 class="faq__head"><button class="faq__btn" type="button" data-bs-toggle="collapse" data-bs-target="#f3q1" aria-expanded="true" aria-controls="f3q1">
+                            <span class="faq__num">۰۱</span><span class="faq__q">هزینه ارسال سفارش چگونه محاسبه می‌شود؟</span><svg class="icon faq__chev"><use href="#i-chevron"/></svg>
+                        </button></h2>
+                        <div id="f3q1" class="collapse show" data-bs-parent="#faqAcc3"><div class="faq__a">هزینه ارسال بر اساس محدوده جغرافیایی آدرس شما نسبت به شعبه انتخاب‌شده به‌صورت خودکار محاسبه و پیش از پرداخت نمایش داده می‌شود.</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-panel" id="faqCat4" role="tabpanel">
+                <div class="faq" id="faqAcc4">
+                    <div class="faq__item">
+                        <h2 class="faq__head"><button class="faq__btn" type="button" data-bs-toggle="collapse" data-bs-target="#f4q1" aria-expanded="true" aria-controls="f4q1">
+                            <span class="faq__num">۰۱</span><span class="faq__q">چطور از موجودی کیف پول برای پرداخت استفاده کنم؟</span><svg class="icon faq__chev"><use href="#i-chevron"/></svg>
+                        </button></h2>
+                        <div id="f4q1" class="collapse show" data-bs-parent="#faqAcc4"><div class="faq__a">در مرحله تأیید نهایی و پرداخت، اگر موجودی کیف پول شما کافی باشد می‌توانید پرداخت را مستقیماً از کیف پول انجام دهید.</div></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="faq-panel" id="faqCat5" role="tabpanel">
+                <div class="faq" id="faqAcc5">
+                    <div class="faq__item">
+                        <h2 class="faq__head"><button class="faq__btn" type="button" data-bs-toggle="collapse" data-bs-target="#f5q1" aria-expanded="true" aria-controls="f5q1">
+                            <span class="faq__num">۰۱</span><span class="faq__q">در صورت لغو سفارش، مبلغ چگونه عودت داده می‌شود؟</span><svg class="icon faq__chev"><use href="#i-chevron"/></svg>
+                        </button></h2>
+                        <div id="f5q1" class="collapse show" data-bs-parent="#faqAcc5"><div class="faq__a">بلافاصله پس از لغو سفارش پیش از شروع آماده‌سازی، کل مبلغ پرداختی به کیف پول حساب کاربری شما بازگردانده می‌شود.</div></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- ================= Footer ================= -->
+<footer class="site-footer">
+    <div class="container-fluid">
+        <div class="site-footer__frame checker">
+            <div class="site-footer__inner">
+                <div class="row g-md-4">
+                    <div class="col-md-3 footer-col">
+                        <button class="footer-col__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#f1" aria-expanded="false" aria-controls="f1">دسترسی‌های سریع <svg class="icon d-md-none"><use href="#i-plus"/></svg></button>
+                        <div class="collapse" id="f1"><ul class="footer-links"><li><a href="home-page.html">خانه</a></li><li><a href="order-menu.html">منو</a></li><li><a href="home-page.html#about">درباره ما</a></li><li><a href="blog-archive.html">مجله</a></li><li><a href="contact.html">تماس با ما</a></li></ul></div>
+                    </div>
+                    <div class="col-md-3 footer-col">
+                        <button class="footer-col__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#f2" aria-expanded="false" aria-controls="f2">منو <svg class="icon d-md-none"><use href="#i-plus"/></svg></button>
+                        <div class="collapse" id="f2"><ul class="footer-links"><li><a href="#">برگر</a></li><li><a href="#">پیتزا</a></li><li><a href="#">پیش غذا</a></li><li><a href="#">نوشیدنی</a></li></ul></div>
+                    </div>
+                    <div class="col-md-3 footer-col">
+                        <button class="footer-col__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#f3" aria-expanded="false" aria-controls="f3">اطلاعات تماس <svg class="icon d-md-none"><use href="#i-plus"/></svg></button>
+                        <div class="collapse" id="f3"><ul class="footer-contact"><li><span class="footer-contact__icon"><svg class="icon"><use href="#i-clock"/></svg></span>۹ الی ۱۸:۳۰</li><li><span class="footer-contact__icon"><svg class="icon"><use href="#i-phone"/></svg></span><a href="tel:002001002">۰۰۲۰۰۱۰۰۲</a></li><li><span class="footer-contact__icon"><svg class="icon"><use href="#i-pin"/></svg></span>عنوان آدرس نظر</li></ul></div>
+                    </div>
+                    <div class="col-md-3 footer-col d-none d-md-block">
+                        <h2 class="footer-col__toggle">عضویت در خبرنامه</h2>
+                        <p class="footer-news__text">جدیدترین تخفیف‌ها و خبرها را از دست ندهید.</p>
+                        <form class="newsletter"><input type="email" placeholder="ایمیل خود را وارد کنید" aria-label="ایمیل"><button type="submit" aria-label="عضویت"><svg class="icon"><use href="#i-arrow"/></svg></button></form>
+                    </div>
+                </div>
+                <div class="site-footer__row">
+                    <div class="site-footer__group"><span class="d-none d-md-inline">شبکه های اجتماعی</span><a href="#" class="btn-social"><svg class="icon"><use href="#i-send"/></svg> تلگرام</a><a href="#" class="btn-social"><svg class="icon"><use href="#i-chat"/></svg> واتساپ</a><a href="#" class="btn-social"><svg class="icon"><use href="#i-insta"/></svg> اینستاگرام</a></div>
+                    <div class="site-footer__group"><span class="d-none d-md-inline">مجوز ها</span><a href="#" class="license">مجوز</a><a href="#" class="license">مجوز</a><a href="#" class="license">مجوز</a></div>
+                </div>
+                <div class="site-footer__bar">
+                    <a href="#" class="site-footer__credit"><span>طراحی و پیاده سازی شرکت ویرا</span><img src="assets/images/Vira-Logo.png" alt="ویرا" width="48" height="48"></a>
+                    <p class="site-footer__copy"><span>تمامی حقوق برای استودیو ذغالی محفوظ است · ۱۴۰۵</span><img src="assets/images/Logo-Footer.png" alt="استودیو ذغالی" width="96" height="26"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11.1.14/swiper-bundle.min.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/faq-page.js"></script>
+</body>
+</html>

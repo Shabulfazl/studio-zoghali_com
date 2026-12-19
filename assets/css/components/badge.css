@@ -1,0 +1,5 @@
+.badge-pill { position: absolute; top: 12px; right: 12px; z-index: 2; padding: .2rem .8rem; font-size: .72rem; font-weight: 700; border-radius: var(--radius-pill); }
+.badge-pill--light  { color: var(--color-dark); background: #fff; }
+.badge-pill--yellow { color: var(--color-dark); background: var(--color-accent); }
+.badge-pill--dark   { color: #fff; background: var(--color-dark); }
+.stars { display: inline-flex; gap: 2px; color: var(--color-accent); }

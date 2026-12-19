@@ -1,0 +1,17 @@
+/* Comment: light card + red header pill. Author reply: solid red card + white header pill. */
+.comment-list { display: grid; gap: 2rem; }
+.comment { padding: 1.4rem; background: #fafafa; border: 1px solid #e6e6e6; border-radius: 1.75rem; }
+.comment__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4rem; padding: .75rem 1.5rem; color: #fff; background: var(--color-primary); border-radius: 1.25rem; }
+.comment__author { font-size: 1rem; }
+.comment__author img { display: block; width: 48px; height: 48px; object-fit: cover; }
+.comment__date { display: inline-flex; align-items: center; gap: .6rem; font-size: .9rem; }
+.comment__date .icon { font-size: 1.35em; }
+.comment__text { margin: 1.25rem 0 1rem; font-size: .85rem; line-height: 2.6; }
+.comment__reply { display: flex; align-items: center; gap: .25rem; margin-inline-start: auto; padding: 0; font: .8rem var(--font-base); color: var(--color-text); background: none; border: 0; }
+.comment__reply:hover { color: var(--color-primary); }
+
+.comment--author { color: #fff; background: var(--color-primary); border-color: var(--color-primary); }
+.comment--author .comment__head { color: var(--color-primary); background: #fff; }
+.comment--author .comment__reply { color: #fff; }
+.comment-list .comment--reply { margin-inline-start: 3.5rem; }
+@media (max-width: 991.98px) { .comment-list .comment--reply { margin-inline-start: 1rem; } .comment__text { line-height: 2.3; } }

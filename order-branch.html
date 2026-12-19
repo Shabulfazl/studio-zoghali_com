@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>انتخاب شعبه | استودیو ذغالی</title>
+    <meta name="description" content="شعبه مورد نظر یا نزدیک‌ترین شعبه استودیو ذغالی را برای مشاهده منو و ثبت سفارش انتخاب کنید.">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/sections/order-flow.css">
+</head>
+<body class="flow-body" data-flow-page="branch">
+
+<!-- SVG Sprite -->
+<svg xmlns="http://www.w3.org/2000/svg" hidden>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
+    <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9.5 12 3l9 6.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-7h6v7"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-orders" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 9h.01M8 15h.01M12 9h4M12 15h4"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
+</svg>
+
+<div class="flow-shell">
+    <!-- هدر مینیمال فرایند سفارش -->
+    <header class="flow-header">
+        <a class="flow-header__logo" href="home-page.html" aria-label="صفحه اصلی استودیو ذغالی">
+            <img src="assets/images/Logo-Header.png" alt="استودیو ذغالی" width="48" height="48">
+        </a>
+        <button class="flow-header__menu" type="button" data-bs-toggle="offcanvas" data-bs-target="#flowDrawer" aria-controls="flowDrawer" aria-label="باز کردن منو">
+            <svg class="icon"><use href="#i-menu"/></svg>
+        </button>
+    </header>
+
+    <!-- بخش اصلی انتخاب شعبه -->
+    <main class="branch-flow">
+        <!-- ستون راست (دسکتاپ) / باتم‌شیت (موبایل) -->
+        <aside class="branch-panel" id="branchPanel" aria-label="لیست شعب">
+            <button type="button" class="branch-panel__handle" id="sheetHandle" aria-label="تغییر ارتفاع لیست شعب"></button>
+
+            <div class="branch-panel__head">
+                <h1 class="branch-panel__title">انتخاب شعبه</h1>
+                <p class="branch-panel__sub">برای مشاهده منو، ابتدا شعبه موردنظر خود را انتخاب کنید.</p>
+            </div>
+
+            <div class="branch-list" id="branchList" role="radiogroup" aria-label="انتخاب شعبه"></div>
+
+            <div class="branch-panel__footer">
+                <button type="button" class="flow-cta" id="confirmBranchBtn">
+                    مشاهده منو این شعبه
+                    <svg class="icon"><use href="#i-arrow"/></svg>
+                </button>
+            </div>
+        </aside>
+
+        <!-- ستون چپ (دسکتاپ) / پس‌زمینه تمام‌صفحه (موبایل) -->
+        <section class="branch-map-wrap" aria-label="نقشه شعب استودیو ذغالی">
+            <div class="branch-map" id="branchMap"></div>
+            <button type="button" class="map-locate-btn" id="locateMeBtn" aria-label="یافتن موقعیت فعلی من" title="موقعیت فعلی من">
+                <svg class="icon"><use href="#i-locate"/></svg>
+            </button>
+        </section>
+    </main>
+</div>
+
+<!-- منوی کشویی (Offcanvas) -->
+<div class="offcanvas offcanvas-start flow-drawer" tabindex="-1" id="flowDrawer" aria-labelledby="flowDrawerLabel">
+    <div class="offcanvas-header">
+        <h2 class="offcanvas-title fs-6 fw-bold" id="flowDrawerLabel">استودیو ذغالی</h2>
+        <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="بستن"></button>
+    </div>
+    <div class="offcanvas-body">
+        <nav class="flow-drawer__nav" aria-label="دسترسی سریع">
+            <a class="flow-drawer__link" href="home-page.html"><svg class="icon"><use href="#i-home"/></svg> صفحه اصلی</a>
+            <a class="flow-drawer__link" href="dashboard.html"><svg class="icon"><use href="#i-user"/></svg> پنل کاربری</a>
+            <a class="flow-drawer__link" href="orders.html"><svg class="icon"><use href="#i-orders"/></svg> سفارش‌های من</a>
+            <a class="flow-drawer__link" href="blog-archive.html"><svg class="icon"><use href="#i-bag"/></svg> مجله استودیو ذغالی</a>
+        </nav>
+    </div>
+</div>
+
+<!-- اعلان وضعیت -->
+<div class="flow-toast" id="flowToast" role="status" aria-live="polite" hidden></div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="assets/js/order-flow.js"></script>
+</body>
+</html>

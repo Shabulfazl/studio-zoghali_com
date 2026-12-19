@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>تأیید نهایی و پرداخت | استودیو ذغالی</title>
+    <meta name="description" content="انتخاب نحوه دریافت سفارش، اعمال کد تخفیف و تأیید نهایی سفارش در استودیو ذغالی.">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/components/buttons.css">
+    <link rel="stylesheet" href="assets/css/sections/header.css">
+    <link rel="stylesheet" href="assets/css/sections/order-flow.css">
+</head>
+<body class="flow-body flow-page--checkout" data-flow-page="checkout">
+
+<!-- SVG Sprite -->
+<svg xmlns="http://www.w3.org/2000/svg" hidden>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-scooter-solid" viewBox="0 0 24 24"><path d="M19 13.5a3.5 3.5 0 1 0 3.5 3.5A3.5 3.5 0 0 0 19 13.5Zm0 5a1.5 1.5 0 1 1 1.5-1.5 1.5 1.5 0 0 1-1.5 1.5ZM6.5 13.5A3.5 3.5 0 1 0 10 17a3.5 3.5 0 0 0-3.5-3.5Zm0 5A1.5 1.5 0 1 1 8 17a1.5 1.5 0 0 1-1.5 1.5ZM17.6 6.2A1 1 0 0 0 16.7 5H14a1 1 0 0 0 0 2h2l1.4 4.2A4.5 4.5 0 0 0 14.5 15h-3.1A4.5 4.5 0 0 0 7 11.5H5a2 2 0 0 0-2 2V15h1.1a4.5 4.5 0 0 1 6.7 1.5h3.7a4.5 4.5 0 0 1 4.5-4.5c.3 0 .6 0 .9.1ZM4 6h5a1 1 0 0 1 1 1v3H3V7a1 1 0 0 1 1-1Z"/></symbol>
+    <symbol id="i-store-solid" viewBox="0 0 24 24"><path d="M4.6 4h14.8a1.5 1.5 0 0 1 1.4 1l1.1 3.4A3.2 3.2 0 0 1 18.8 12a3.1 3.1 0 0 1-2.3-1 3.2 3.2 0 0 1-4.5 0 3.2 3.2 0 0 1-4.5 0 3.1 3.1 0 0 1-2.3 1 3.2 3.2 0 0 1-3.1-3.6L3.2 5a1.5 1.5 0 0 1 1.4-1ZM4 13.8V19a2 2 0 0 0 2 2h4v-5a2 2 0 0 1 4 0v5h4a2 2 0 0 0 2-2v-5.2a4.8 4.8 0 0 1-1.2.2 4.7 4.7 0 0 1-2.3-.6 4.7 4.7 0 0 1-4.5 0 4.7 4.7 0 0 1-4.5 0 4.7 4.7 0 0 1-2.3.6 4.8 4.8 0 0 1-1.2-.2Z"/></symbol>
+</svg>
+
+<!-- ================= Desktop Header (Matches home-page.html) ================= -->
+<header class="site-header d-none d-lg-block">
+    <div class="container">
+        <nav class="navbar navbar-expand-lg site-header__bar" aria-label="ناوبری اصلی">
+            <a class="navbar-brand site-header__logo" href="home-page.html">
+                <img src="assets/images/Logo-Header.png" alt="استودیو ذغالی" width="48" height="48">
+            </a>
+            <div class="d-flex align-items-center flex-grow-1 gap-3">
+                <ul class="navbar-nav site-header__nav">
+                    <li class="nav-item"><a class="nav-link" href="order-menu.html">منو</a></li>
+                    <li class="nav-item"><a class="nav-link" href="order-branch.html">لیست شعب</a></li>
+                    <li class="nav-item"><a class="nav-link" href="home-page.html#about">درباره استودیو ذغالی</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog-archive.html">مجله استودیو ذغالی</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">تماس با ما</a></li>
+                </ul>
+                <form class="search-box mx-auto" role="search">
+                    <svg class="icon"><use href="#i-search"/></svg>
+                    <input type="search" placeholder="جستجو کنید..." aria-label="جستجو">
+                </form>
+                <div class="d-flex gap-2">
+                    <a href="order-cart.html" class="btn-square" aria-label="سبد خرید">
+                        <svg class="icon"><use href="#i-bag"/></svg>
+                        <span class="btn-square__count">۲</span>
+                    </a>
+                    <a href="dashboard.html" class="btn-square" aria-label="حساب کاربری">
+                        <svg class="icon"><use href="#i-user"/></svg>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- ================= Mobile Header ================= -->
+<header class="checkout-mobile-header">
+    <a class="flow-header__back" href="order-cart.html" aria-label="بازگشت به سبد خرید">
+        <svg class="icon icon--flip"><use href="#i-arrow"/></svg>
+    </a>
+    <h1 class="checkout-mobile-header__title">تایید نهایی و پرداخت</h1>
+</header>
+
+<!-- ================= Main: Checkout & Payment ================= -->
+<main class="checkout-page">
+    <div class="container">
+        <!-- مسیر صفحه (Breadcrumb دسکتاپ) -->
+        <nav aria-label="مسیر صفحه">
+            <ol class="flow-breadcrumb">
+                <li><a href="order-cart.html">سبد خرید</a><svg class="icon flow-breadcrumb__sep"><use href="#i-chevron"/></svg></li>
+                <li aria-current="page">تایید نهایی و پرداخت</li>
+            </ol>
+        </nav>
+
+        <form class="checkout-layout" id="checkoutForm" method="post" action="">
+            <!-- ستون راست: نحوه دریافت سفارش، شعبه انتخاب‌شده و کد تخفیف -->
+            <div class="checkout-card">
+                <!-- بخش ۱: نحوه دریافت سفارش -->
+                <section class="checkout-section" aria-labelledby="deliveryTitle">
+                    <div class="checkout-section__head">
+                        <h2 class="checkout-section__title" id="deliveryTitle">نحوه دریافت سفارش</h2>
+                        <a href="addresses.html" class="checkout-section__link">
+                            تغییر آدرس
+                            <svg class="icon"><use href="#i-arrow"/></svg>
+                        </a>
+                    </div>
+
+                    <div class="delivery-options" role="radiogroup" aria-labelledby="deliveryTitle">
+                        <label class="delivery-opt is-selected">
+                            <input class="delivery-opt__input" type="radio" name="delivery_method" value="courier" checked>
+                            <span class="delivery-opt__icon" aria-hidden="true">
+                                <svg><use href="#i-scooter-solid"/></svg>
+                            </span>
+                            <span class="delivery-opt__body">
+                                <span class="delivery-opt__title">ارسال با پیک</span>
+                                <span class="delivery-opt__desc">ارسال سفارش به آدرس شما</span>
+                                <span class="delivery-opt__meta">
+                                    <span class="delivery-opt__time"><svg class="icon"><use href="#i-clock"/></svg> ۲۰ تا ۳۰ دقیقه</span>
+                                    <span class="delivery-opt__fee">هزینه ارسال: ۴۵,۰۰۰ تومان</span>
+                                </span>
+                            </span>
+                            <span class="delivery-opt__radio" aria-hidden="true">
+                                <svg class="icon"><use href="#i-check"/></svg>
+                            </span>
+                        </label>
+
+                        <label class="delivery-opt">
+                            <input class="delivery-opt__input" type="radio" name="delivery_method" value="pickup">
+                            <span class="delivery-opt__icon" aria-hidden="true">
+                                <svg><use href="#i-store-solid"/></svg>
+                            </span>
+                            <span class="delivery-opt__body">
+                                <span class="delivery-opt__title">تحویل حضوری</span>
+                                <span class="delivery-opt__desc">سفارش را آماده می‌کنیم تا از شعبه تحویل بگیرید</span>
+                                <span class="delivery-opt__meta">
+                                    <span class="delivery-opt__time"><svg class="icon"><use href="#i-clock"/></svg> ۲۰ تا ۳۰ دقیقه</span>
+                                </span>
+                            </span>
+                            <span class="delivery-opt__radio" aria-hidden="true">
+                                <svg class="icon"><use href="#i-check"/></svg>
+                            </span>
+                        </label>
+                    </div>
+                </section>
+
+                <!-- بخش ۲: شعبه انتخاب شده -->
+                <section class="checkout-section" aria-labelledby="selectedBranchTitle">
+                    <div class="checkout-section__head">
+                        <h2 class="checkout-section__title" id="selectedBranchTitle">شعبه انتخاب شده</h2>
+                        <a href="order-branch.html" class="checkout-section__link">
+                            تغییر شعبه
+                            <svg class="icon"><use href="#i-arrow"/></svg>
+                        </a>
+                    </div>
+
+                    <div class="checkout-branch">
+                        <img class="checkout-branch__thumb" src="assets/images/Burger-1.png" alt="شعبه مرکزی" width="78" height="78">
+                        <div class="checkout-branch__body">
+                            <h3 class="checkout-branch__name">شعبه مرکزی</h3>
+                            <p class="checkout-branch__addr">آدرس شعبه</p>
+                            <div class="checkout-branch__meta">
+                                <span class="checkout-branch__status"><span class="branch-card__dot branch-card__dot--open"></span>باز</span>
+                                <span>۱.۲ فاصله</span>
+                                <span>۲۰-۳۰ دقیقه</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- بخش ۳: کد تخفیف -->
+                <section class="checkout-coupon-wrap" aria-label="کد تخفیف">
+                    <div class="checkout-coupon">
+                        <input class="checkout-coupon__input" type="text" name="coupon_code" placeholder="کد تخفیف را وارد کنید" aria-label="کد تخفیف">
+                        <button type="button" class="checkout-coupon__btn">
+                            <svg class="icon"><use href="#i-plus"/></svg>
+                            اعمال کد تخفیف
+                        </button>
+                    </div>
+                </section>
+            </div>
+
+            <!-- ستون چپ: خلاصه سفارش و فاکتور -->
+            <aside class="checkout-summary" aria-labelledby="checkoutSummaryTitle">
+                <h2 class="checkout-summary__title" id="checkoutSummaryTitle">خلاصه سفارش</h2>
+
+                <div class="checkout-items">
+                    <article class="checkout-item">
+                        <div class="checkout-item__info">
+                            <h3 class="checkout-item__name">برگر ویژه ذغالی</h3>
+                            <span class="checkout-item__qty">۱ عدد</span>
+                            <span class="checkout-item__price">۲۸۹,۰۰۰ تومان</span>
+                        </div>
+                        <div class="checkout-item__thumb">
+                            <img src="assets/images/Burger-1.png" alt="برگر ویژه ذغالی" width="78" height="78">
+                        </div>
+                    </article>
+                </div>
+
+                <div class="cart-summary__rows">
+                    <div class="cart-summary__row">
+                        <span class="cart-summary__label">جمع محصولات</span>
+                        <span class="cart-summary__val">۲,۰۰۰,۰۰۰ تومان</span>
+                    </div>
+                    <div class="cart-summary__row">
+                        <span class="cart-summary__label">هزینه ارسال</span>
+                        <span class="cart-summary__val">۲۰۰,۰۰۰ تومان</span>
+                    </div>
+                    <div class="cart-summary__row">
+                        <span class="cart-summary__label">تخفیف سفارش</span>
+                        <span class="cart-summary__val cart-summary__val--discount">۲,۰۰۰,۰۰۰ تومان (۵٪)</span>
+                    </div>
+                    <div class="cart-summary__row">
+                        <span class="cart-summary__label">مبلغ قابل پرداخت</span>
+                        <div class="cart-summary__payable">
+                            <span class="cart-summary__old">۱۲,۰۰۰,۰۰۰</span>
+                            <span class="cart-summary__final">۱۰,۰۰۰,۰۰۰ تومان</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="checkout-summary__cta">
+                    <button type="submit" class="checkout-cta">
+                        انتخاب آدرس
+                        <svg class="icon"><use href="#i-arrow"/></svg>
+                    </button>
+                </div>
+            </aside>
+        </form>
+    </div>
+</main>
+
+<!-- نوار پایین موبایل -->
+<div class="checkout-mobile-bar">
+    <div class="checkout-mobile-bar__amount">
+        <span class="checkout-mobile-bar__label">مبلغ قابل پرداخت</span>
+        <span class="checkout-mobile-bar__val">۴۸۰.۰۰۰ تومان</span>
+    </div>
+    <button type="submit" form="checkoutForm" class="checkout-mobile-bar__btn">انتخاب آدرس</button>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/order-flow.js"></script>
+</body>
+</html>

@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>انتخاب آدرس | استودیو ذغالی</title>
+    <meta name="description" content="انتخاب آدرس ارسال سفارش یا ثبت آدرس جدید در استودیو ذغالی.">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/components/buttons.css">
+    <link rel="stylesheet" href="assets/css/sections/header.css">
+    <link rel="stylesheet" href="assets/css/components/address-modal.css">
+    <link rel="stylesheet" href="assets/css/sections/order-flow.css">
+</head>
+<body class="flow-body flow-page--checkout flow-page--address" data-flow-page="address">
+
+<!-- SVG Sprite -->
+<svg xmlns="http://www.w3.org/2000/svg" hidden>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9.5 12 3l9 6.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-7h6v7"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="3" width="12" height="18" rx="1.5"/><path d="M16 9h4a1 1 0 0 1 1 1v11h-5M8 7h.01M12 7h.01M8 11h.01M12 11h.01M8 15h.01M12 15h.01M8 21v-3h4v3"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></symbol>
+    <symbol id="i-plus-square" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-mailbox" viewBox="0 0 24 24"><path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M8 10h8M12 10v3"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+</svg>
+
+<!-- ================= Desktop Header (Matches home-page.html) ================= -->
+<header class="site-header d-none d-lg-block">
+    <div class="container">
+        <nav class="navbar navbar-expand-lg site-header__bar" aria-label="ناوبری اصلی">
+            <a class="navbar-brand site-header__logo" href="home-page.html">
+                <img src="assets/images/Logo-Header.png" alt="استودیو ذغالی" width="48" height="48">
+            </a>
+            <div class="d-flex align-items-center flex-grow-1 gap-3">
+                <ul class="navbar-nav site-header__nav">
+                    <li class="nav-item"><a class="nav-link" href="order-menu.html">منو</a></li>
+                    <li class="nav-item"><a class="nav-link" href="order-branch.html">لیست شعب</a></li>
+                    <li class="nav-item"><a class="nav-link" href="home-page.html#about">درباره استودیو ذغالی</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog-archive.html">مجله استودیو ذغالی</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">تماس با ما</a></li>
+                </ul>
+                <form class="search-box mx-auto" role="search">
+                    <svg class="icon"><use href="#i-search"/></svg>
+                    <input type="search" placeholder="جستجو کنید..." aria-label="جستجو">
+                </form>
+                <div class="d-flex gap-2">
+                    <a href="order-cart.html" class="btn-square" aria-label="سبد خرید">
+                        <svg class="icon"><use href="#i-bag"/></svg>
+                        <span class="btn-square__count">۲</span>
+                    </a>
+                    <a href="dashboard.html" class="btn-square" aria-label="حساب کاربری">
+                        <svg class="icon"><use href="#i-user"/></svg>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- ================= Mobile Header ================= -->
+<header class="checkout-mobile-header">
+    <a class="flow-header__back" href="order-checkout.html" aria-label="بازگشت به تایید نهایی">
+        <svg class="icon icon--flip"><use href="#i-arrow"/></svg>
+    </a>
+    <h1 class="checkout-mobile-header__title">انتخاب آدرس</h1>
+</header>
+
+<!-- ================= Main: Address Selection ================= -->
+<main class="checkout-page">
+    <div class="container">
+        <!-- مسیر صفحه (دسکتاپ) -->
+        <nav aria-label="مسیر صفحه">
+            <ol class="flow-breadcrumb">
+                <li><a href="order-cart.html">سبد خرید</a><svg class="icon flow-breadcrumb__sep"><use href="#i-chevron"/></svg></li>
+                <li><a href="order-checkout.html">تایید نهایی و پرداخت</a><svg class="icon flow-breadcrumb__sep"><use href="#i-chevron"/></svg></li>
+                <li aria-current="page">انتخاب آدرس</li>
+            </ol>
+        </nav>
+
+        <form class="checkout-layout" id="addressSelectForm" method="post" action="">
+            <!-- ستون راست: لیست آدرس‌ها و دکمه افزودن آدرس جدید -->
+            <div class="checkout-card">
+                <!-- معرفی و آیکون GPS -->
+                <div class="addr-intro">
+                    <div class="addr-intro__text">
+                        <h2 class="addr-intro__title">انتخاب آدرس ارسال</h2>
+                        <p class="addr-intro__sub">یکی از آدرس‌های ثبت‌شده را انتخاب کنید یا آدرس جدید اضافه کنید</p>
+                    </div>
+                    <img class="addr-intro__art" src="assets/images/RedGPS.png" alt="" width="112" height="84">
+                </div>
+
+                <!-- کارت‌های انتخاب آدرس -->
+                <div class="addr-select-list" role="radiogroup" aria-label="لیست آدرس‌های ثبت‌شده">
+                    <label class="addr-opt is-selected">
+                        <input class="addr-opt__input" type="radio" name="selected_address" value="1" checked>
+                        <div class="addr-opt__main">
+                            <span class="addr-opt__icon" aria-hidden="true"><svg class="icon"><use href="#i-home"/></svg></span>
+                            <div class="addr-opt__body">
+                                <div class="addr-opt__head">
+                                    <span class="addr-opt__title">منزل</span>
+                                    <span class="addr-opt__badge"><svg class="icon"><use href="#i-check-circle"/></svg> پیش‌فرض</span>
+                                </div>
+                                <p class="addr-opt__text">تهران، خیابان شریعتی، میدان قبا، پلاک ۱۲، واحد ۳</p>
+                            </div>
+                            <span class="addr-opt__radio" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+                        </div>
+                        <div class="addr-opt__foot">
+                            <button type="button" class="addr-opt__action js-address-edit" data-address-id="1">
+                                <svg class="icon"><use href="#i-edit"/></svg> ویرایش
+                            </button>
+                            <span class="addr-opt__sep" aria-hidden="true"></span>
+                            <button type="button" class="addr-opt__action addr-opt__action--delete js-address-delete" data-address-id="1">
+                                <svg class="icon"><use href="#i-trash"/></svg> حذف
+                            </button>
+                        </div>
+                    </label>
+
+                    <label class="addr-opt">
+                        <input class="addr-opt__input" type="radio" name="selected_address" value="2">
+                        <div class="addr-opt__main">
+                            <span class="addr-opt__icon" aria-hidden="true"><svg class="icon"><use href="#i-building"/></svg></span>
+                            <div class="addr-opt__body">
+                                <div class="addr-opt__head">
+                                    <span class="addr-opt__title">محل کار</span>
+                                </div>
+                                <p class="addr-opt__text">تهران، خیابان مطهری، بعد از سهروردی، پلاک ۴۵</p>
+                            </div>
+                            <span class="addr-opt__radio" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+                        </div>
+                        <div class="addr-opt__foot">
+                            <button type="button" class="addr-opt__action js-address-edit" data-address-id="2">
+                                <svg class="icon"><use href="#i-edit"/></svg> ویرایش
+                            </button>
+                            <span class="addr-opt__sep" aria-hidden="true"></span>
+                            <button type="button" class="addr-opt__action addr-opt__action--delete js-address-delete" data-address-id="2">
+                                <svg class="icon"><use href="#i-trash"/></svg> حذف
+                            </button>
+                        </div>
+                    </label>
+
+                    <label class="addr-opt">
+                        <input class="addr-opt__input" type="radio" name="selected_address" value="3">
+                        <div class="addr-opt__main">
+                            <span class="addr-opt__icon" aria-hidden="true"><svg class="icon"><use href="#i-home"/></svg></span>
+                            <div class="addr-opt__body">
+                                <div class="addr-opt__head">
+                                    <span class="addr-opt__title">خانه والدین</span>
+                                </div>
+                                <p class="addr-opt__text">تهران، خیابان پیروزی، کوچه ۸، پلاک ۲۲</p>
+                            </div>
+                            <span class="addr-opt__radio" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+                        </div>
+                        <div class="addr-opt__foot">
+                            <button type="button" class="addr-opt__action js-address-edit" data-address-id="3">
+                                <svg class="icon"><use href="#i-edit"/></svg> ویرایش
+                            </button>
+                            <span class="addr-opt__sep" aria-hidden="true"></span>
+                            <button type="button" class="addr-opt__action addr-opt__action--delete js-address-delete" data-address-id="3">
+                                <svg class="icon"><use href="#i-trash"/></svg> حذف
+                            </button>
+                        </div>
+                    </label>
+                </div>
+
+                <!-- دکمه افزودن آدرس جدید -->
+                <button type="button" class="addr-add-dashed js-address-add">
+                    <svg class="icon"><use href="#i-plus-square"/></svg>
+                    افزودن آدرس جدید
+                </button>
+            </div>
+
+            <!-- ستون چپ (دسکتاپ): خلاصه پرداخت و دکمه ادامه -->
+            <aside class="checkout-summary d-none d-lg-flex" aria-labelledby="addrSummaryTitle">
+                <h2 class="checkout-summary__title" id="addrSummaryTitle">خلاصه پرداخت</h2>
+
+                <div class="cart-summary__rows">
+                    <div class="cart-summary__row">
+                        <span class="cart-summary__label">جمع محصولات</span>
+                        <span class="cart-summary__val">۴۳۵,۰۰۰ تومان</span>
+                    </div>
+                    <div class="cart-summary__row">
+                        <span class="cart-summary__label">هزینه ارسال</span>
+                        <span class="cart-summary__val">۴۵,۰۰۰ تومان</span>
+                    </div>
+                    <div class="cart-summary__row">
+                        <span class="cart-summary__label">مبلغ قابل پرداخت</span>
+                        <span class="cart-summary__final">۴۸۰,۰۰۰ تومان</span>
+                    </div>
+                </div>
+
+                <div class="checkout-summary__cta">
+                    <button type="submit" class="checkout-cta">
+                        ادامه و پرداخت
+                        <svg class="icon"><use href="#i-arrow"/></svg>
+                    </button>
+                </div>
+            </aside>
+        </form>
+    </div>
+</main>
+
+<!-- ================= Shared Add/Edit Address Modal ================= -->
+<div class="modal fade address-modal" id="addressModal" tabindex="-1" aria-labelledby="addressModalTitleText" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+        <div class="modal-content">
+            <div class="address-modal__header">
+                <h2 class="address-modal__title" id="addressModalTitleText">افزودن آدرس جدید</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="بستن"></button>
+            </div>
+
+            <form class="address-modal__body modal-body" id="addressForm" novalidate>
+                <!-- کارت ۱: موقعیت روی نقشه -->
+                <section class="address-modal__card" aria-label="موقعیت روی نقشه">
+                    <h3 class="address-modal__card-title">موقعیت روی نقشه</h3>
+
+                    <div class="address-picker" id="addressPicker" title="برای انتخاب موقعیت کلیک کنید">
+                        <div class="address-picker__stage" id="addressPickerStage">
+                            <svg class="address-picker__bg" viewBox="0 0 480 220" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                                <rect width="480" height="220" fill="#eef1f4"/>
+                                <path d="M0 165 Q95 140 165 220 L0 220 Z" fill="#d9edd2"/>
+                                <path d="M350 0 L480 0 L480 85 Q410 65 350 0 Z" fill="#e1f0dc"/>
+                                <path d="M-20 42 L500 18 M-20 140 L500 95 M110 -15 L175 235 M325 -15 L295 235" stroke="#ffffff" stroke-width="14"/>
+                                <path d="M-20 75 L250 18 M150 220 L490 155" stroke="#fde68a" stroke-width="7" opacity=".7"/>
+                                <path d="M-20 42 L500 18 M-20 140 L500 95 M110 -15 L175 235 M325 -15 L295 235" stroke="#d5dbe3" stroke-width="1.2" fill="none"/>
+                                <path d="M35 12 L145 78 L92 205 M235 25 L445 78 M195 130 L465 188" stroke="#ffffff" stroke-width="6" fill="none"/>
+                            </svg>
+                        </div>
+
+                        <span class="address-picker__pin" id="addressPickerPin" aria-hidden="true">
+                            <svg viewBox="0 0 34 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M17 1C8.16 1 1 8.16 1 17c0 11.2 13.8 21.8 15.1 22.8a1.4 1.4 0 0 0 1.8 0C19.2 38.8 33 28.2 33 17 33 8.16 25.84 1 17 1Z" fill="#d4141c"/>
+                                <circle cx="17" cy="16" r="6" fill="#ffffff"/>
+                            </svg>
+                        </span>
+
+                        <div class="address-picker__controls">
+                            <div class="address-picker__zoom">
+                                <button type="button" class="address-picker__ctrl-btn js-map-zoom-in" aria-label="بزرگنمایی نقشه">
+                                    <svg class="icon"><use href="#i-plus"/></svg>
+                                </button>
+                                <button type="button" class="address-picker__ctrl-btn js-map-zoom-out" aria-label="کوچکنمایی نقشه">
+                                    <svg class="icon"><use href="#i-minus"/></svg>
+                                </button>
+                            </div>
+                            <button type="button" class="address-picker__ctrl-btn address-picker__locate-sm js-addr-locate" aria-label="موقعیت فعلی">
+                                <svg class="icon"><use href="#i-locate"/></svg>
+                            </button>
+                        </div>
+
+                        <input type="hidden" id="addrPinX" name="pin_x" value="50">
+                        <input type="hidden" id="addrPinY" name="pin_y" value="50">
+                        <input type="hidden" id="addrLat" name="lat" value="">
+                        <input type="hidden" id="addrLng" name="lng" value="">
+                    </div>
+
+                    <button type="button" class="address-locate-btn js-addr-locate">
+                        <svg class="icon"><use href="#i-locate"/></svg>
+                        <span>دریافت موقعیت فعلی من</span>
+                    </button>
+                </section>
+
+                <!-- کارت ۲: جزئیات آدرس -->
+                <section class="address-modal__card" aria-label="جزئیات آدرس">
+                    <div class="address-modal__card-head">
+                        <span class="address-modal__card-icon" aria-hidden="true"><svg class="icon"><use href="#i-home"/></svg></span>
+                        <h3 class="address-modal__card-title">جزئیات آدرس</h3>
+                    </div>
+
+                    <!-- استان و شهر -->
+                    <div class="addr-grid-2">
+                        <div class="addr-box">
+                            <label class="addr-box__label" for="addrProvinceInput">استان</label>
+                            <select class="addr-box__select" id="addrProvinceInput" name="province">
+                                <option value="تهران" selected>تهران</option>
+                                <option value="البرز">البرز</option>
+                                <option value="اصفهان">اصفهان</option>
+                                <option value="فارس">فارس</option>
+                                <option value="خراسان رضوی">خراسان رضوی</option>
+                            </select>
+                            <svg class="icon addr-box__chev"><use href="#i-chevron-down"/></svg>
+                        </div>
+
+                        <div class="addr-box">
+                            <label class="addr-box__label" for="addrCityInput">شهر</label>
+                            <select class="addr-box__select" id="addrCityInput" name="city">
+                                <option value="تهران" selected>تهران</option>
+                                <option value="کرج">کرج</option>
+                                <option value="شمیرانات">شمیرانات</option>
+                                <option value="ری">ری</option>
+                            </select>
+                            <svg class="icon addr-box__chev"><use href="#i-chevron-down"/></svg>
+                        </div>
+                    </div>
+
+                    <!-- عنوان آدرس (حفظ‌شده از مدال قبلی) -->
+                    <div class="addr-box">
+                        <label class="addr-box__label" for="addrTitleInput">عنوان آدرس</label>
+                        <input class="addr-box__input" type="text" id="addrTitleInput" name="title" placeholder="مثلاً: منزل، محل کار، آدرس فعلی" required>
+                    </div>
+                    <div class="addr-chips">
+                        <button type="button" class="addr-chip" data-title="آدرس فعلی">آدرس فعلی</button>
+                        <button type="button" class="addr-chip" data-title="منزل">منزل</button>
+                        <button type="button" class="addr-chip" data-title="محل کار">محل کار</button>
+                    </div>
+
+                    <!-- آدرس کامل -->
+                    <div class="addr-box">
+                        <label class="addr-box__label" for="addrTextInput">آدرس کامل</label>
+                        <textarea class="addr-box__textarea" id="addrTextInput" name="address" placeholder="مثال: خیابان شریعتی، میدان قبا، پلاک ۱۲، واحد ۳" required></textarea>
+                    </div>
+
+                    <!-- پلاک، طبقه، واحد (حفظ‌شده از مدال قبلی) -->
+                    <div class="addr-grid-3">
+                        <div class="addr-box">
+                            <label class="addr-box__label" for="addrPlaqueInput">پلاک</label>
+                            <input class="addr-box__input" type="text" id="addrPlaqueInput" name="plaque" placeholder="۱۲">
+                        </div>
+                        <div class="addr-box">
+                            <label class="addr-box__label" for="addrFloorInput">طبقه</label>
+                            <input class="addr-box__input" type="text" id="addrFloorInput" name="floor" placeholder="۴">
+                        </div>
+                        <div class="addr-box">
+                            <label class="addr-box__label" for="addrUnitInput">واحد</label>
+                            <input class="addr-box__input" type="text" id="addrUnitInput" name="unit" placeholder="۳">
+                        </div>
+                    </div>
+
+                    <!-- کد پستی، نام گیرنده، شماره تماس -->
+                    <div class="addr-inline">
+                        <span class="addr-inline__icon" aria-hidden="true"><svg class="icon"><use href="#i-mailbox"/></svg></span>
+                        <label class="addr-inline__label" for="addrPostalInput">کد پستی</label>
+                        <input class="addr-inline__input" type="text" id="addrPostalInput" name="postal_code" placeholder="مثال: ۱۲۳۴۵۶۷۸۹۰" inputmode="numeric" maxlength="10">
+                    </div>
+
+                    <div class="addr-inline">
+                        <span class="addr-inline__icon" aria-hidden="true"><svg class="icon"><use href="#i-user"/></svg></span>
+                        <label class="addr-inline__label" for="addrReceiverInput">نام گیرنده</label>
+                        <input class="addr-inline__input" type="text" id="addrReceiverInput" name="receiver_name" placeholder="مثال: پوریا ولایتی">
+                    </div>
+
+                    <div class="addr-inline">
+                        <span class="addr-inline__icon" aria-hidden="true"><svg class="icon"><use href="#i-phone"/></svg></span>
+                        <label class="addr-inline__label" for="addrPhoneInput">شماره تماس</label>
+                        <input class="addr-inline__input" type="tel" id="addrPhoneInput" name="phone" placeholder="۰۹۳۳۵۲۰۸۲۲۱" inputmode="numeric">
+                    </div>
+
+                    <!-- سوییچ ذخیره آدرس -->
+                    <label class="addr-toggle">
+                        <span class="addr-toggle__text">ذخیره این آدرس برای سفارش‌های بعدی</span>
+                        <input class="addr-toggle__input" type="checkbox" id="addrCurrentInput" name="save_address" checked>
+                    </label>
+                </section>
+
+                <p class="address-form__error" id="addressFormError" role="alert" hidden></p>
+
+                <!-- دکمه ثبت نهایی (و دکمه حذف در حالت ویرایش) -->
+                <div class="address-modal__footer">
+                    <button type="button" class="addr-delete-btn" id="addressDeleteBtn" hidden>
+                        <svg class="icon"><use href="#i-trash"/></svg>
+                        حذف
+                    </button>
+                    <button type="submit" class="addr-submit-btn" id="addressSubmitBtn">
+                        <span id="addressSubmitText">ثبت آدرس</span>
+                        <svg class="icon"><use href="#i-arrow"/></svg>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<div class="address-toast" id="addressToast" role="status" aria-live="polite" hidden>
+    <svg class="icon"><use href="#i-check"/></svg>
+    <span id="addressToastText"></span>
+</div>
+
+
+<!-- نوار پایین موبایل -->
+<div class="checkout-mobile-bar">
+    <div class="checkout-mobile-bar__amount">
+        <span class="checkout-mobile-bar__label">مبلغ قابل پرداخت</span>
+        <span class="checkout-mobile-bar__val">۴۸۰.۰۰۰ تومان</span>
+    </div>
+    <button type="submit" form="addressSelectForm" class="checkout-mobile-bar__btn">
+        ادامه و پرداخت
+        <svg class="icon"><use href="#i-arrow"/></svg>
+    </button>
+</div>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/order-flow.js"></script>
+</body>
+</html>

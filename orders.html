@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>سفارشات | استودیو ذغالی</title>
+    <meta name="description" content="مشاهده و پیگیری سفارش‌های غذا در پنل کاربری استودیو ذغالی.">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
+
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/components/buttons.css">
+    <link rel="stylesheet" href="assets/css/components/badge.css">
+    <link rel="stylesheet" href="assets/css/components/panel.css">
+    <link rel="stylesheet" href="assets/css/components/status-badge.css">
+    <link rel="stylesheet" href="assets/css/components/data-table.css">
+    <link rel="stylesheet" href="assets/css/components/pagination.css">
+    <link rel="stylesheet" href="assets/css/components/profile-nav.css">
+    <link rel="stylesheet" href="assets/css/components/order-modal.css">
+    <link rel="stylesheet" href="assets/css/sections/header.css">
+    <link rel="stylesheet" href="assets/css/sections/footer.css">
+    <link rel="stylesheet" href="assets/css/sections/orders.css">
+</head>
+<body>
+
+<!-- SVG sprite -->
+<svg xmlns="http://www.w3.org/2000/svg" hidden>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+    <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.4 7.4L3 21l1.9-5.5A8.4 8.4 0 1 1 21 11.5z"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.4a4 4 0 1 1-7.9 1.2 4 4 0 0 1 7.9-1.2zM17.5 6.5h.01"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9.5 12 3l9 6.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-7h6v7"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M20 12V8H6a2 2 0 0 1 0-4h12v4"/><path d="M4 6v12a2 2 0 0 0 2 2h14v-4"/><path d="M18 12a2 2 0 0 0 0 4h4v-4z"/></symbol>
+    <symbol id="i-orders" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M8 9h.01M8 15h.01M12 9h4M12 15h4"/></symbol>
+    <symbol id="i-guide" viewBox="0 0 24 24"><path d="m3 16 4 4 4-4M7 20V4M21 8l-4-4-4 4M17 4v16"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+    <!-- آیکون‌های مدال و تایم‌لاین سفارش غذا -->
+    <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M5 3v18l3-2 2 2 2-2 2 2 2-2 3 2V3z"/><path d="M9 8h6M9 12h6M9 16h4"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3q1 4 4 6.5t3 5.5a7 7 0 1 1-14 0c0-2.1.8-4 2.2-5.4.4 1.3 1.4 2.1 2.3 2.4-.5-2.7.5-6.2 2.5-9z"/></symbol>
+    <symbol id="i-delivery" viewBox="0 0 24 24"><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/><path d="M9 17.5h6M17.5 15l-2-6H12M14 9h3l2 3v3M5 12h6v5.5"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
+    <symbol id="i-x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></symbol>
+    <symbol id="i-store" viewBox="0 0 24 24"><path d="M3 9h18l-1.5-5h-15zM5 9v11h14V9M9 20v-6h6v6"/></symbol>
+    <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></symbol>
+    <symbol id="i-printer" viewBox="0 0 24 24"><path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.6-6.4L21 8"/><path d="M21 3v5h-5"/></symbol>
+</svg>
+
+<!-- ================= Header ================= -->
+<header class="site-header">
+    <div class="container">
+        <nav class="navbar navbar-expand-lg site-header__bar" aria-label="ناوبری اصلی">
+            <a class="navbar-brand site-header__logo" href="home-page.html">
+                <img src="assets/images/Logo-Header.png" alt="استودیو ذغالی" width="48" height="48">
+            </a>
+            <button class="site-header__toggle d-lg-none" type="button" data-bs-toggle="offcanvas"
+                    data-bs-target="#mainMenu" aria-controls="mainMenu" aria-label="باز کردن منو">
+                <svg class="icon icon--lg"><use href="#i-menu"/></svg>
+            </button>
+
+            <div class="offcanvas-lg offcanvas-end flex-lg-grow-1 align-items-lg-center" tabindex="-1" id="mainMenu" aria-label="منو">
+                <div class="offcanvas-header d-lg-none">
+                    <button type="button" class="btn-close" data-bs-dismiss="offcanvas" data-bs-target="#mainMenu" aria-label="بستن"></button>
+                </div>
+                <div class="offcanvas-body d-lg-flex align-items-lg-center flex-grow-1 gap-3">
+                    <ul class="navbar-nav site-header__nav">
+                        <li class="nav-item"><a class="nav-link" href="home-page.html#menu">منو</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">لیست شعب</a></li>
+                        <li class="nav-item"><a class="nav-link" href="home-page.html#about">درباره استودیو ذغالی</a></li>
+                        <li class="nav-item"><a class="nav-link" href="blog-archive.html">مجله استودیو ذغالی</a></li>
+                        <li class="nav-item"><a class="nav-link" href="#">تماس با ما</a></li>
+                    </ul>
+                    <form class="search-box mx-lg-auto my-3 my-lg-0" role="search">
+                        <svg class="icon"><use href="#i-search"/></svg>
+                        <input type="search" placeholder="جستجو کنید..." aria-label="جستجو">
+                    </form>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="btn-square" aria-label="سبد خرید">
+                            <svg class="icon"><use href="#i-bag"/></svg>
+                            <span class="btn-square__count">۲</span>
+                        </a>
+                        <a href="dashboard.html" class="btn-square" aria-label="حساب کاربری">
+                            <svg class="icon"><use href="#i-user"/></svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- ================= Main: Orders Page ================= -->
+<main class="dashboard">
+    <div class="container">
+        <div class="row g-4">
+            <!-- سایدبار یکپارچه پروفایل کاربر -->
+            <aside class="col-lg-3 dashboard__side" aria-label="منوی پروفایل">
+                <div class="profile-card">
+                    <img class="profile-card__avatar" src="https://placehold.co/200x200/111/fff?text=User" alt="پوریا ولایتی" width="90" height="90">
+                    <h2 class="profile-card__name">پوریا ولایتی</h2>
+                    <p class="profile-card__phone">۰۹۳۳۵۲۰۸۲۲۱</p>
+                </div>
+
+                <nav aria-label="پروفایل کاربری">
+                    <ul class="profile-nav">
+                        <li><a class="profile-nav__link" href="dashboard.html"><svg class="icon"><use href="#i-home"/></svg> خانه</a></li>
+                        <li><a class="profile-nav__link" href="wallet.html"><svg class="icon"><use href="#i-wallet"/></svg> کیف پول</a></li>
+                        <li><a class="profile-nav__link is-active" href="orders.html" aria-current="page"><svg class="icon"><use href="#i-orders"/></svg> سفارشات</a></li>
+                        <li><a class="profile-nav__link" href="profile.html"><svg class="icon"><use href="#i-user"/></svg> اطلاعات کاربری</a></li>
+                        <li><a class="profile-nav__link" href="#"><svg class="icon"><use href="#i-pin"/></svg> آدرس ها</a></li>
+                        <li><a class="profile-nav__link" href="#"><svg class="icon"><use href="#i-guide"/></svg> راهنما</a></li>
+                    </ul>
+                </nav>
+
+                <a href="#" class="profile-nav__logout">
+                    <svg class="icon icon--mirror"><use href="#i-logout"/></svg>
+                    خروج از حساب کاربری
+                </a>
+            </aside>
+
+            <!-- محتوای اصلی صفحه سفارشات -->
+            <div class="col-lg-9 dashboard__main">
+                <section class="orders-card" aria-labelledby="ordersPageTitle">
+                    <div class="orders-card__head">
+                        <h1 class="orders-card__title" id="ordersPageTitle">سفارش های اخیر</h1>
+                    </div>
+
+                    <div class="orders-table-wrap">
+                        <table class="orders-table">
+                            <thead>
+                            <tr>
+                                <th scope="col">ردیف</th>
+                                <th scope="col">کد سفارش</th>
+                                <th scope="col">تاریخ سفارش</th>
+                                <th scope="col">وضعیت سفارش</th>
+                                <th scope="col">مبلغ</th>
+                                <th scope="col"><span class="visually-hidden">جزئیات سفارش</span></th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr>
+                                <td>۱</td>
+                                <td>۳۳۲۱۵</td>
+                                <td><bdi dir="ltr">۱۴۰۵/۰۵/۲۲-۲۰:۴۵</bdi></td>
+                                <td><span class="status-badge status-badge--success">تحویل شده</span></td>
+                                <td class="orders-table__amount">۲.۰۰۰.۰۰۰ تومان</td>
+                                <td>
+                                    <button type="button" class="orders-detail-btn js-open-order" data-order-id="33215" aria-label="مشاهده جزئیات سفارش ۳۳۲۱۵">
+                                        <svg class="icon"><use href="#i-chevron"/></svg>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>۲</td>
+                                <td>۳۳۲۱۴</td>
+                                <td><bdi dir="ltr">۱۴۰۵/۰۴/۲۲-۱۰:۴۵</bdi></td>
+                                <td><span class="status-badge status-badge--danger">لغو شده</span></td>
+                                <td class="orders-table__amount">۲.۰۰۰.۰۰۰ تومان</td>
+                                <td>
+                                    <button type="button" class="orders-detail-btn js-open-order" data-order-id="33214" aria-label="مشاهده جزئیات سفارش ۳۳۲۱۴">
+                                        <svg class="icon"><use href="#i-chevron"/></svg>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>۳</td>
+                                <td>۳۳۲۱۳</td>
+                                <td><bdi dir="ltr">۱۴۰۵/۰۱/۲۲-۱۴:۱۵</bdi></td>
+                                <td><span class="status-badge status-badge--warning">درحال ارسال</span></td>
+                                <td class="orders-table__amount">۲.۰۰۰.۰۰۰ تومان</td>
+                                <td>
+                                    <button type="button" class="orders-detail-btn js-open-order" data-order-id="33213" aria-label="مشاهده جزئیات سفارش ۳۳۲۱۳">
+                                        <svg class="icon"><use href="#i-chevron"/></svg>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>۴</td>
+                                <td>۳۳۲۱۵</td>
+                                <td><bdi dir="ltr">۱۴۰۵/۰۵/۲۲-۲۰:۴۵</bdi></td>
+                                <td><span class="status-badge status-badge--success">تحویل شده</span></td>
+                                <td class="orders-table__amount">۲.۰۰۰.۰۰۰ تومان</td>
+                                <td>
+                                    <button type="button" class="orders-detail-btn js-open-order" data-order-id="33215" aria-label="مشاهده جزئیات سفارش">
+                                        <svg class="icon"><use href="#i-chevron"/></svg>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>۵</td>
+                                <td>۳۳۲۱۴</td>
+                                <td><bdi dir="ltr">۱۴۰۵/۰۴/۲۲-۱۰:۴۵</bdi></td>
+                                <td><span class="status-badge status-badge--danger">لغو شده</span></td>
+                                <td class="orders-table__amount">۲.۰۰۰.۰۰۰ تومان</td>
+                                <td>
+                                    <button type="button" class="orders-detail-btn js-open-order" data-order-id="33214" aria-label="مشاهده جزئیات سفارش">
+                                        <svg class="icon"><use href="#i-chevron"/></svg>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>۶</td>
+                                <td>۳۳۲۱۳</td>
+                                <td><bdi dir="ltr">۱۴۰۵/۰۱/۲۲-۱۴:۱۵</bdi></td>
+                                <td><span class="status-badge status-badge--warning">درحال ارسال</span></td>
+                                <td class="orders-table__amount">۲.۰۰۰.۰۰۰ تومان</td>
+                                <td>
+                                    <button type="button" class="orders-detail-btn js-open-order" data-order-id="33213" aria-label="مشاهده جزئیات سفارش">
+                                        <svg class="icon"><use href="#i-chevron"/></svg>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>۷</td>
+                                <td>۳۳۲۱۵</td>
+                                <td><bdi dir="ltr">۱۴۰۵/۰۵/۲۲-۲۰:۴۵</bdi></td>
+                                <td><span class="status-badge status-badge--success">تحویل شده</span></td>
+                                <td class="orders-table__amount">۲.۰۰۰.۰۰۰ تومان</td>
+                                <td>
+                                    <button type="button" class="orders-detail-btn js-open-order" data-order-id="33215" aria-label="مشاهده جزئیات سفارش">
+                                        <svg class="icon"><use href="#i-chevron"/></svg>
+                                    </button>
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>۸</td>
+                                <td>۳۳۲۱۴</td>
+                                <td><bdi dir="ltr">۱۴۰۵/۰۴/۲۲-۱۰:۴۵</bdi></td>
+                                <td><span class="status-badge status-badge--danger">لغو شده</span></td>
+                                <td class="orders-table__amount">۲.۰۰۰.۰۰۰ تومان</td>
+                                <td>
+                                    <button type="button" class="orders-detail-btn js-open-order" data-order-id="33214" aria-label="مشاهده جزئیات سفارش">
+                                        <svg class="icon"><use href="#i-chevron"/></svg>
+                                    </button>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Pagination -->
+                    <nav aria-label="صفحه‌بندی سفارشات"><ul class="pagination-brand pagination-brand--panel">
+                        <li class="is-arrow"><a href="#" aria-label="قبلی"><svg class="icon icon--flip"><use href="#i-chevron"/></svg></a></li>
+                        <li><a href="#">۱</a></li>
+                        <li class="is-active"><a href="#" aria-current="page">۲</a></li>
+                        <li class="is-dots"><span>...</span></li>
+                        <li><a href="#">۸</a></li>
+                        <li><a href="#">۹</a></li>
+                        <li><a href="#">۱۰</a></li>
+                        <li class="is-arrow"><a href="#" aria-label="بعدی"><svg class="icon"><use href="#i-chevron"/></svg></a></li>
+                    </ul></nav>
+                </section>
+            </div>
+        </div>
+    </div>
+</main>
+
+<!-- ================= Order Details Modal ================= -->
+<div class="modal fade order-modal" id="orderDetailsModal" tabindex="-1" aria-labelledby="orderModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable">
+        <div class="modal-content">
+            <!-- هدر مدال با لوگوی استودیو ذغالی -->
+            <div class="order-modal__header">
+                <div class="order-modal__brand">
+                    <img class="order-modal__logo" src="assets/images/Logo-Header.png" alt="استودیو ذغالی" width="48" height="48">
+                    <div>
+                        <h2 class="order-modal__brand-title" id="orderModalTitle">استودیو ذغالی</h2>
+                        <p class="order-modal__brand-sub">جزئیات و رهگیری سفارش غذا</p>
+                    </div>
+                </div>
+
+                <div class="order-modal__head-meta">
+                    <span class="order-modal__code" id="orderModalCode">سفارش #۳۳۲۱۵</span>
+                    <span class="status-badge status-badge--success" id="orderModalStatus">تحویل شده</span>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="بستن"></button>
+                </div>
+            </div>
+
+            <div class="modal-body order-modal__body">
+                <!-- تایم‌لاین وضعیت سفارش غذا -->
+                <section class="order-timeline-box" aria-label="مراحل آماده‌سازی و ارسال سفارش">
+                    <div class="order-timeline-box__head">
+                        <h3 class="order-timeline-box__title">وضعیت مراحل سفارش</h3>
+                        <span class="order-timeline-box__eta" id="orderModalEta"></span>
+                    </div>
+                    <div id="orderModalTimeline"></div>
+                </section>
+
+                <!-- اقلام غذای سفارش داده شده -->
+                <section aria-label="اقلام سفارش">
+                    <h3 class="order-items__title">اقلام سفارش شما</h3>
+                    <ul class="order-items__list" id="orderModalItems"></ul>
+                </section>
+
+                <!-- مدال مینی اطلاعات سفارش در پایین -->
+                <section class="order-mini-modal" aria-label="خلاصه اطلاعات سفارش">
+                    <div class="order-mini-modal__head">
+                        <h3 class="order-mini-modal__title">خلاصه اطلاعات سفارش</h3>
+                        <small class="text-muted" id="miniOrderDate"></small>
+                    </div>
+
+                    <div class="order-mini-modal__grid">
+                        <div class="order-mini-modal__row">
+                            <svg class="icon"><use href="#i-receipt"/></svg>
+                            <span>کد پیگیری:</span>
+                            <strong id="miniOrderCode">—</strong>
+                        </div>
+                        <div class="order-mini-modal__row">
+                            <svg class="icon"><use href="#i-store"/></svg>
+                            <span>شعبه:</span>
+                            <strong id="miniOrderBranch">—</strong>
+                        </div>
+                        <div class="order-mini-modal__row order-mini-modal__row--full">
+                            <svg class="icon"><use href="#i-card"/></svg>
+                            <span>روش پرداخت:</span>
+                            <strong id="miniOrderPayment">—</strong>
+                        </div>
+                        <div class="order-mini-modal__row order-mini-modal__row--full">
+                            <svg class="icon"><use href="#i-pin"/></svg>
+                            <span>آدرس تحویل:</span>
+                            <strong id="miniOrderAddress">—</strong>
+                        </div>
+                    </div>
+
+                    <div class="order-mini-modal__totals">
+                        <div class="order-mini-modal__total-item">
+                            <span>جمع اقلام</span>
+                            <strong id="miniOrderSubtotal">—</strong>
+                        </div>
+                        <div class="order-mini-modal__total-item">
+                            <span>هزینه ارسال</span>
+                            <strong id="miniOrderDelivery">—</strong>
+                        </div>
+                        <div class="order-mini-modal__total-item order-mini-modal__total-item--final">
+                            <span>مبلغ کل پرداختی</span>
+                            <strong id="miniOrderTotal">—</strong>
+                        </div>
+                    </div>
+
+                    <div class="order-mini-modal__actions">
+                        <button type="button" class="order-mini-btn order-mini-btn--outline" id="orderPrintBtn">
+                            <svg class="icon"><use href="#i-printer"/></svg>
+                            چاپ رسید
+                        </button>
+                        <button type="button" class="order-mini-btn order-mini-btn--primary">
+                            <svg class="icon"><use href="#i-refresh"/></svg>
+                            سفارش مجدد
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ================= Footer ================= -->
+<footer class="site-footer">
+    <div class="container-fluid">
+        <div class="site-footer__frame checker">
+            <div class="site-footer__inner">
+                <div class="row g-md-4">
+                    <div class="col-md-3 footer-col">
+                        <button class="footer-col__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#f1"
+                                aria-expanded="false" aria-controls="f1">دسترسی‌های سریع
+                            <svg class="icon d-md-none"><use href="#i-plus"/></svg>
+                        </button>
+                        <div class="collapse" id="f1">
+                            <ul class="footer-links">
+                                <li><a href="home-page.html">خانه</a></li>
+                                <li><a href="home-page.html#menu">منو</a></li>
+                                <li><a href="home-page.html#about">درباره ما</a></li>
+                                <li><a href="blog-archive.html">مجله</a></li>
+                                <li><a href="#">تماس با ما</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-3 footer-col">
+                        <button class="footer-col__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#f2"
+                                aria-expanded="false" aria-controls="f2">منو
+                            <svg class="icon d-md-none"><use href="#i-plus"/></svg>
+                        </button>
+                        <div class="collapse" id="f2">
+                            <ul class="footer-links">
+                                <li><a href="#">برگر</a></li>
+                                <li><a href="#">پیتزا</a></li>
+                                <li><a href="#">پیش غذا</a></li>
+                                <li><a href="#">نوشیدنی</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-3 footer-col">
+                        <button class="footer-col__toggle" type="button" data-bs-toggle="collapse" data-bs-target="#f3"
+                                aria-expanded="false" aria-controls="f3">اطلاعات تماس
+                            <svg class="icon d-md-none"><use href="#i-plus"/></svg>
+                        </button>
+                        <div class="collapse" id="f3">
+                            <ul class="footer-contact">
+                                <li><span class="footer-contact__icon"><svg class="icon"><use href="#i-clock"/></svg></span>۹ الی ۱۸:۳۰</li>
+                                <li><span class="footer-contact__icon"><svg class="icon"><use href="#i-phone"/></svg></span><a href="tel:002001002">۰۰۲۰۰۱۰۰۲</a></li>
+                                <li><span class="footer-contact__icon"><svg class="icon"><use href="#i-pin"/></svg></span>عنوان آدرس نظر</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="col-md-3 footer-col d-none d-md-block">
+                        <h2 class="footer-col__toggle">عضویت در خبرنامه</h2>
+                        <p class="footer-news__text">جدیدترین تخفیف‌ها و خبرها را از دست ندهید.</p>
+                        <form class="newsletter">
+                            <input type="email" placeholder="ایمیل خود را وارد کنید" aria-label="ایمیل">
+                            <button type="submit" aria-label="عضویت"><svg class="icon"><use href="#i-arrow"/></svg></button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="site-footer__row">
+                    <div class="site-footer__group">
+                        <span class="d-none d-md-inline">شبکه های اجتماعی</span>
+                        <a href="#" class="btn-social"><svg class="icon"><use href="#i-send"/></svg> تلگرام</a>
+                        <a href="#" class="btn-social"><svg class="icon"><use href="#i-chat"/></svg> واتساپ</a>
+                        <a href="#" class="btn-social"><svg class="icon"><use href="#i-insta"/></svg> اینستاگرام</a>
+                    </div>
+                    <div class="site-footer__group">
+                        <span class="d-none d-md-inline">مجوز ها</span>
+                        <a href="#" class="license">مجوز</a>
+                        <a href="#" class="license">مجوز</a>
+                        <a href="#" class="license">مجوز</a>
+                    </div>
+                </div>
+
+                <div class="site-footer__bar">
+                    <a href="#" class="site-footer__credit"><span>طراحی و پیاده سازی شرکت ویرا</span><img src="assets/images/Vira-Logo.png" alt="ویرا" width="48" height="48"></a>
+                    <p class="site-footer__copy"><span>تمامی حقوق برای استودیو ذغالی محفوظ است · ۱۴۰۵</span><img src="assets/images/Logo-Footer.png" alt="استودیو ذغالی" width="96" height="26"></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/menu.js"></script>
+<script src="assets/js/orders.js"></script>
+</body>
+</html>

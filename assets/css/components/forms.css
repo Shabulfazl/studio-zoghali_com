@@ -1,0 +1,9 @@
+.form-field { margin-bottom: 1rem; }
+.form-field__label { display: block; margin-bottom: .4rem; font-size: .8rem; font-weight: 700; }
+.form-field__control { width: 100%; padding: .75rem 1rem; font: .8rem var(--font-base); color: var(--color-text); background: #fff; border: 1px solid #dcdcdc; border-radius: var(--radius-sm); outline: 0; transition: var(--transition); }
+.form-field__control::placeholder { color: #aaa; }
+.form-field__control:focus { border-color: var(--color-primary); box-shadow: 0 0 0 3px rgba(212,20,28,.12); }
+textarea.form-field__control { min-height: 170px; resize: vertical; }
+.form-field.is-invalid .form-field__control { background: #fdecec; border-color: var(--color-primary); }
+.form-field__error { display: none; align-items: center; gap: .3rem; margin-top: .35rem; font-size: .7rem; color: var(--color-primary); }
+.form-field.is-invalid .form-field__error { display: flex; }

@@ -1,0 +1,23 @@
+/* FAQ accordion (Bootstrap collapse). Padding sits on .faq__a so the open animation doesn't jump. */
+.faq { display: grid; gap: .75rem; }
+.faq__item { overflow: hidden; background: #fff; border: 2px solid #dcdcdc; border-radius: var(--radius-md); transition: var(--transition); }
+.faq__item:has(.faq__btn[aria-expanded="true"]) { background: #f0f0f0; border-color: transparent; }
+.faq__head { margin: 0; }
+.faq__btn { display: flex; align-items: center; gap: 1rem; width: 100%; padding: .9rem 1rem; font: 600 .85rem var(--font-base); color: var(--color-text); text-align: right; background: none; border: 0; }
+.faq__num { display: grid; place-items: center; flex: none; width: 40px; height: 40px; font-size: .8rem; color: #fff; background: var(--color-primary); border-radius: 50%; box-shadow: 0 0 0 4px #fbd5d7; }
+.faq__q { flex: 1; }
+.faq__chev { color: var(--color-primary); rotate: 90deg; transition: rotate var(--transition); }
+.faq__btn[aria-expanded="true"] .faq__chev { rotate: -90deg; }
+.faq__a { padding: 0 1.25rem 1.25rem; font-size: .75rem; line-height: 2.2; color: var(--color-muted); }
+
+/* Panel FAQ Variant (Guide Page) */
+.faq--panel { gap: .85rem; }
+.faq--panel .faq__item { border: 1px solid #e5e7eb; border-radius: 1rem; }
+.faq--panel .faq__item:has(.faq__btn[aria-expanded="true"]) { background: #fff; border-color: #e5e7eb; }
+.faq--panel .faq__btn { gap: .9rem; padding: 1.05rem 1.25rem; font-size: .9rem; font-weight: 700; }
+.faq--panel .faq__num { width: 32px; height: 32px; font-weight: 800; border-radius: .6rem; box-shadow: none; }
+.faq--panel .faq__toggle { display: grid; place-items: center; flex: none; width: 24px; height: 24px; color: var(--color-primary); border: 1.5px solid var(--color-primary); border-radius: .4rem; }
+.faq--panel .faq__toggle .icon { width: .85rem; height: .85rem; }
+.faq--panel .faq__btn[aria-expanded="true"] .faq__icon-plus { display: none; }
+.faq--panel .faq__btn[aria-expanded="false"] .faq__icon-minus { display: none; }
+.faq--panel .faq__a { padding: 0 1.25rem 1.15rem; font-size: .8rem; line-height: 2; }

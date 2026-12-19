@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>پیش‌نمایش قالب استودیو ذغالی | فهرست صفحات</title>
+    <meta name="robots" content="noindex, nofollow">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap">
+
+    <style>
+        :root { --red: #d4141c; --red-dark: #a50f16; --yellow: #f5b335; --dark: #141417; --text: #1b1b1b; --muted: #6b7280; --border: #e5e7eb; --surface: #f7f6f4; --white: #fff; --font: "Vazirmatn", Tahoma, sans-serif; --tr: .2s ease; }
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: var(--font); color: var(--text); background: var(--surface); line-height: 1.7; -webkit-font-smoothing: antialiased; }
+        a { text-decoration: none; color: inherit; }
+        img { max-width: 100%; height: auto; display: block; }
+        .icon { width: 1.05em; height: 1.05em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+        /* Poster Frame */
+        .poster-wrap { max-width: 1280px; margin: 1.5rem auto; padding: 0 1rem 2rem; }
+        .poster { overflow: hidden; background: var(--white); border: 1px solid var(--border); border-radius: 28px; box-shadow: 0 24px 70px rgba(0, 0, 0, .08); }
+        .checker-bar { --sq: 16px; height: calc(var(--sq) * 2); background: conic-gradient(var(--white) 25%, var(--red) 0 50%, var(--white) 0 75%, var(--red) 0) 0 0 / calc(var(--sq) * 2) calc(var(--sq) * 2); }
+
+        /* Poster Hero */
+        .hero { position: relative; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(240px, .85fr); align-items: center; gap: 2rem; padding: 2.5rem clamp(1.25rem, 4vw, 3rem); color: var(--white); background: radial-gradient(circle at 18% 20%, #e4242c 0%, var(--red) 48%, #9b0e14 100%); overflow: hidden; }
+        .hero::before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 88% 85%, rgba(245, 179, 53, .22), transparent 45%); pointer-events: none; }
+        .hero__content { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 1rem; }
+        .hero__brand { display: inline-flex; align-items: center; gap: .75rem; }
+        .hero__logo { width: 52px; height: 52px; border-radius: 12px; background: var(--white); padding: 4px; box-shadow: 0 8px 20px rgba(0, 0, 0, .18); object-fit: contain; }
+        .hero__eyebrow { display: inline-flex; align-items: center; gap: .45rem; padding: .28rem .85rem; font-size: .76rem; font-weight: 800; color: var(--dark); background: var(--yellow); border-radius: 999px; }
+        .hero__title { margin: 0; font-size: clamp(1.65rem, 3.4vw, 2.55rem); font-weight: 900; line-height: 1.3; }
+        .hero__en { font-family: "Anton", sans-serif; font-size: clamp(.95rem, 1.6vw, 1.2rem); letter-spacing: .08em; color: rgba(255, 255, 255, .75); text-transform: uppercase; }
+        .hero__desc { margin: 0; max-width: 560px; font-size: .88rem; color: rgba(255, 255, 255, .9); }
+
+        .hero__stats { display: flex; flex-wrap: wrap; gap: .7rem; margin-top: .35rem; }
+        .hero__stat { display: flex; align-items: center; gap: .5rem; padding: .5rem .9rem; background: rgba(0, 0, 0, .2); border: 1px solid rgba(255, 255, 255, .18); border-radius: 12px; font-size: .8rem; font-weight: 700; backdrop-filter: blur(6px); }
+        .hero__stat strong { font-size: 1.05rem; font-weight: 900; color: var(--yellow); }
+
+        .hero__visual { position: relative; z-index: 1; display: flex; justify-content: center; }
+        .hero__img { max-width: 340px; width: 100%; filter: drop-shadow(0 18px 34px rgba(0, 0, 0, .28)); }
+
+        /* Sticky Filter Toolbar */
+        .toolbar { position: sticky; top: 0; z-index: 30; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .85rem; padding: 1rem clamp(1.25rem, 4vw, 3rem); background: rgba(255, 255, 255, .95); border-bottom: 1px solid #eef0f3; backdrop-filter: blur(8px); }
+        .filters { display: flex; flex-wrap: wrap; gap: .45rem; }
+        .filter-btn { display: inline-flex; align-items: center; gap: .4rem; height: 38px; padding: 0 .95rem; font-family: inherit; font-size: .8rem; font-weight: 800; color: var(--text); background: #f3f4f6; border: 1px solid transparent; border-radius: 999px; cursor: pointer; transition: var(--tr); }
+        .filter-btn span { padding: .05rem .45rem; font-size: .72rem; background: rgba(0, 0, 0, .07); border-radius: 999px; }
+        .filter-btn:hover { color: var(--red); border-color: rgba(212, 20, 28, .3); background: #fff5f5; }
+        .filter-btn.is-active { color: var(--white); background: var(--red); }
+        .filter-btn.is-active span { background: rgba(255, 255, 255, .22); color: var(--white); }
+
+        .search-wrap { position: relative; width: 260px; max-width: 100%; }
+        .search-wrap .icon { position: absolute; top: 50%; inset-inline-start: .85rem; transform: translateY(-50%); color: #9ca3af; pointer-events: none; }
+        .search-input { width: 100%; height: 38px; padding: 0 2.4rem 0 .9rem; font-family: inherit; font-size: .8rem; color: var(--text); background: #f8f9fb; border: 1px solid #dfe3e8; border-radius: 999px; transition: var(--tr); }
+        .search-input:focus { border-color: var(--red); background: var(--white); outline: none; box-shadow: 0 0 0 3px rgba(212, 20, 28, .08); }
+
+        /* Body & Sections */
+        .poster-body { display: flex; flex-direction: column; gap: 2.25rem; padding: 2rem clamp(1.25rem, 4vw, 3rem) 2.5rem; }
+        .cat-section[hidden] { display: none; }
+        .cat-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.1rem; padding-bottom: .75rem; border-bottom: 2px solid #f1f3f5; }
+        .cat-head__right { display: flex; align-items: center; gap: .7rem; }
+        .cat-head__num { display: grid; place-items: center; width: 34px; height: 34px; font-size: .85rem; font-weight: 900; color: var(--white); background: var(--red); border-radius: 10px; }
+        .cat-head__title { margin: 0; font-size: 1.18rem; font-weight: 900; color: var(--dark); }
+        .cat-head__sub { font-size: .78rem; font-weight: 700; color: var(--muted); }
+
+        /* Page Cards Grid */
+        .cards-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: .95rem; }
+        .page-card { position: relative; display: flex; flex-direction: column; gap: .55rem; padding: 1.1rem 1.15rem; background: var(--white); border: 1.5px solid #eceef2; border-radius: 16px; transition: transform var(--tr), border-color var(--tr), box-shadow var(--tr); }
+        .page-card[hidden] { display: none; }
+        .page-card:hover { transform: translateY(-3px); border-color: var(--red); box-shadow: 0 12px 28px rgba(212, 20, 28, .1); }
+        .page-card__top { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
+        .page-card__step { display: inline-flex; align-items: center; justify-content: center; height: 24px; padding: 0 .55rem; font-size: .72rem; font-weight: 800; color: var(--red); background: #fff1f2; border-radius: 999px; }
+        .page-card__step--dark { color: var(--dark); background: #f3f4f6; }
+        .page-card__step--yellow { color: #92400e; background: #fef3c7; }
+        .page-card__step--green { color: #166534; background: #dcfce7; }
+        .page-card__file { padding: .15rem .55rem; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: .7rem; font-weight: 600; color: #52525b; background: #f4f4f5; border-radius: 6px; direction: ltr; }
+        .page-card__title { margin: .15rem 0 0; font-size: .96rem; font-weight: 900; color: var(--dark); }
+        .page-card__desc { margin: 0; font-size: .78rem; color: var(--muted); line-height: 1.7; }
+        .page-card__foot { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-top: auto; padding-top: .7rem; border-top: 1px dashed #eef0f3; font-size: .78rem; font-weight: 800; color: var(--red); }
+        .page-card__arrow { display: grid; place-items: center; width: 28px; height: 28px; color: var(--red); background: #fff1f2; border-radius: 50%; transition: var(--tr); }
+        .page-card:hover .page-card__arrow { color: var(--white); background: var(--red); transform: translateX(-3px); }
+
+        .empty-state { display: none; padding: 2.5rem 1rem; text-align: center; font-size: .9rem; font-weight: 700; color: var(--muted); }
+        .empty-state.is-visible { display: block; }
+
+        /* Poster Footer */
+        .poster-foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; padding: 1.35rem clamp(1.25rem, 4vw, 3rem); color: var(--white); background: var(--dark); font-size: .8rem; }
+        .poster-foot__brand { display: flex; align-items: center; gap: .75rem; }
+        .poster-foot__brand img { height: 26px; width: auto; }
+        .poster-foot__note { color: rgba(255, 255, 255, .72); }
+
+        @media (max-width: 991.98px) {
+            .hero { grid-template-columns: minmax(0, 1fr); text-align: center; gap: 1.25rem; }
+            .hero__content { align-items: center; }
+            .hero__stats { justify-content: center; }
+            .hero__img { max-width: 240px; }
+            .cards-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        }
+        @media (max-width: 639.98px) {
+            .poster-wrap { margin: .65rem auto; padding: 0 .65rem 1.25rem; }
+            .poster { border-radius: 20px; }
+            .toolbar { position: static; }
+            .search-wrap { width: 100%; }
+            .cards-grid { grid-template-columns: minmax(0, 1fr); }
+            .poster-foot { justify-content: center; text-align: center; }
+        }
+    </style>
+</head>
+<body>
+
+<svg xmlns="http://www.w3.org/2000/svg" hidden>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+</svg>
+
+<div class="poster-wrap">
+    <div class="poster">
+        <div class="checker-bar" aria-hidden="true"></div>
+
+        <!-- ================= Hero Banner ================= -->
+        <header class="hero">
+            <div class="hero__content">
+                <div class="hero__brand">
+                    <img class="hero__logo" src="assets/images/Logo-Header.png" alt="استودیو ذغالی" width="52" height="52">
+                    <span class="hero__eyebrow">پیش‌نمایش نسخه فرانت‌اند قالب</span>
+                </div>
+                <div>
+                    <h1 class="hero__title">پکیج کامل صفحات وب‌سایت استودیو ذغالی</h1>
+                    <div class="hero__en" lang="en">STUDIO ZOGHALI · FRONT-END SHOWCASE</div>
+                </div>
+                <p class="hero__desc">برای بررسی هر صفحه در مرورگر، روی کارت آن کلیک کنید. تمامی صفحات به‌صورت واکنش‌گرا (دسکتاپ و موبایل)، با معماری کامپوننتی و آماده پیاده‌سازی روی وردپرس و ووکامرس کدنویسی شده‌اند.</p>
+                <div class="hero__stats">
+                    <div class="hero__stat"><strong>۲۵</strong> صفحه کامل HTML</div>
+                    <div class="hero__stat"><strong>۴</strong> بخش اصلی</div>
+                    <div class="hero__stat"><strong>۱۰۰٪</strong> واکنش‌گرا (RTL)</div>
+                </div>
+            </div>
+            <div class="hero__visual">
+                <img class="hero__img" src="assets/images/HeroImage.png" alt="استودیو ذغالی" width="340" height="232">
+            </div>
+        </header>
+
+        <!-- ================= Filter & Search Bar ================= -->
+        <div class="toolbar">
+            <div class="filters" role="tablist" aria-label="فیلتر بخش‌ها">
+                <button type="button" class="filter-btn is-active" data-filter="all">همه صفحات <span>۲۵</span></button>
+                <button type="button" class="filter-btn" data-filter="public">صفحات عمومی <span>۵</span></button>
+                <button type="button" class="filter-btn" data-filter="flow">فرایند سفارش <span>۱۲</span></button>
+                <button type="button" class="filter-btn" data-filter="panel">پنل کاربری <span>۶</span></button>
+                <button type="button" class="filter-btn" data-filter="status">وضعیت و خطا <span>۲</span></button>
+            </div>
+            <div class="search-wrap">
+                <svg class="icon"><use href="#i-search"/></svg>
+                <input type="search" id="pageSearch" class="search-input" placeholder="جستجوی نام صفحه یا فایل..." aria-label="جستجوی صفحه">
+            </div>
+        </div>
+
+        <!-- ================= All Pages Directory ================= -->
+        <main class="poster-body">
+            <!-- بخش ۱: صفحات اصلی و عمومی -->
+            <section class="cat-section" data-cat="public">
+                <div class="cat-head">
+                    <div class="cat-head__right">
+                        <span class="cat-head__num">۰۱</span>
+                        <h2 class="cat-head__title">صفحات اصلی و عمومی سایت</h2>
+                    </div>
+                    <span class="cat-head__sub">۵ صفحه</span>
+                </div>
+                <div class="cards-grid">
+                    <a class="page-card" href="home-page.html" target="_blank">
+                        <div class="page-card__top"><span class="page-card__step">اصلی</span><span class="page-card__file">index.html</span></div>
+                        <h3 class="page-card__title">صفحه اصلی سایت</h3>
+                        <p class="page-card__desc">هیرو، اسلایدر منو با فیلتر دسته‌بندی، بنرهای تبلیغاتی، معرفی برند، نظرات مشتریان و مجله.</p>
+                        <div class="page-card__foot"><span>مشاهده صفحه</span><span class="page-card__arrow"><svg class="icon"><use href="#i-arrow"/></svg></span></div>
+                    </a>
+                    <a class="page-card" href="blog-archive.html" target="_blank">
+                        <div class="page-card__top"><span class="page-card__step page-card__step--dark">وبلاگ</span><span class="page-card__file">blog-archive.html</span></div>
+                        <h3 class="page-card__title">آرشیو مجله استودیو ذغالی</h3>
+                        <p class="page-card__desc">سایدبار دسته‌بندی‌ها، گرید مقالات، صفحه‌بندی، باکس توضیحات تکمیلی و سوالات متداول.</p>
+                        <div class="page-card__foot"><span>مشاهده صفحه</span><span class="page-card__arrow"><svg class="icon"><use href="#i-arrow"/></svg></span></div>
+                    </a>
+                    <a class="page-card" href="single-blog.html" target="_blank">
+                        <div class="page-card__top"><span class="page-card__step page-card__step--dark">وبلاگ</span><span class="page-card__file">single-blog.html</span></div>
+                        <h3 class="page-card__title">صفحه جزئیات مقاله</h3>
+                        <p class="page-card__desc">متن مقاله، دکمه‌های اشتراک‌گذاری، برچسب‌ها، سایدبار چسبان و فرم ثبت دیدگاه.</p>
+                        <div class="page-card__foot"><span>مشاهده صفحه</span><span class="page-card__arrow"><svg class="icon"><use href="#i-arrow"/></svg></span></div>
+                    </a>
+                    <a class="page-card" href="contact.html" target="_blank">
+                        <div class="page-card__top"><span class="page-card__step page-card__step--dark">ارتباط</span><span class="page-card__file">contact.html</span></div>
+                        <h3 class="page-card__title">تماس با ما</h3>
+                        <p class="page-card__desc">نقشه تعاملی با لینک مسیریاب‌ها (گوگل‌مپ، بلد، نشان)، اطلاعات تماس و فرم پیام با اعتبارسنجی.</p>
+                        <div class="page-card__foot"><span>مشاهده صفحه</span><span class="page-card__arrow"><svg class="icon"><use href="#i-arrow"/></svg></span></div>
+                    </a>
+                    <a class="page-card" href="faq.html" target="_blank">
+                        <div class="page-card__top"><span class="page-card__step page-card__step--dark">راهنما</span><span class="page-card__file">faq.html</span></div>
+                        <h3 class="page-card__title">سوالات متداول</h3>
+                        <p class="page-card__desc">اسلایدر دسته‌بندی پرسش‌ها به همراه لیست آکاردئونی پاسخ‌ها.</p>
+                        <div class="page-card__foot"><span>مشاهده صفحه</span><span class="page-card__arrow"><svg class="icon"><use href="#i-arrow"/></svg></span></div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- بخش ۲: فرایند سفارش آنلاین و پیگیری -->
+            <section class="cat-section" data-cat="flow">
+                <div class="cat-head">
+                    <div class="cat-head__right">
+                        <span class="cat-head__num">۰۲</span>
+                        <h2 class="cat-head__title">فرایند سفارش آنلاین و پیگیری لحظه‌ای</h2>
+                    </div>
+                    <span class="cat-head__sub">۱۲ صفحه (گام‌به‌گام)</span>
+                </div>
+                <div class="cards-grid">
+                    <a class="page-card" href="order-branch.html" target="_blank">
+                        <div class="page-card__top"><span class="page-card__step">گام ۱</span><span class="page-card__file">order-branch.html</span></div>
+                        <h3 class="page-card__title">انتخاب شعبه روی نقشه</h3>
+                        <p class="page-card__desc">نقشه تعاملی، موقعیت‌یاب کاربر، نمایش شعب باز/بسته و انتخاب خودکار نزدیک‌ترین شعبه.</p>
+                        <div class="page-card__foot"><span>مشاهده صفحه</span><span class="page-card__arrow"><svg class="icon"><use href="#i-arrow"/></svg></span></div>
+                    </a>
+                    <a class="page-card" href="order-menu.html" target="_blank">
+                        <div class="page-card__top"><span class="page-card__step">گام ۲</span><span class="page-card__file">order-menu.html</span></div>
+                        <h3 class="page-card__title">منوی شعبه</h3>
+                        <p class="page-card__desc">دراپ‌داون اختصاصی تغییر شعبه، اسلایدر بنرها، تب‌های اسکرولی دسته‌بندی و نوار سبد خرید.</p>
+                        <div class="page-card__foot"><span>مشاهده صفحه</span><span class="page-card__arrow"><svg class="icon"><use href="#i-arrow"/></svg></span></div>
+                    </a>
+                    <a class="page-card" href="product-details.html" target="_blank">
+                        <div class="page-card__top"><span class="page-card__step">گام ۳</span><span class="page-card__file">product-details.html</span></div>
+                        <h3 class="page-card__title">جزئیات محصول</h3>
+                        <p class="page-card__desc">گالری تعویض تصویر، کنترل تعداد، علاقه‌مندی و اسلایدر نظرات کاربران (Free Mode).</p>
+                        <div class="page-card__foot"><span>مشاهده صفحه</span><span class="page-card__arrow"><svg class="icon"><use href="#i-arrow"/></svg></span></div>
+                    </a>
+                    <a class="page-card" href="order-cart.html" target="_blank">
+                        <div class="page-card__top"><span class="page-card__step">گام ۴</span><span class="page-card__file">order-cart.html</span></div>
+                        <h3 class="page-card__title">سبد خرید</h3>
+                        <p class="page-card__desc">مدیریت تعداد اقلام، اسلایدر محصولات پیشنهادی، یادداشت سفارش و خلاصه فاکتور.</p>
+                        <div class="page-card__foot"><span>مشاهده صفحه</span><span class="page-card__arrow"><svg class="icon"><use href="#i-arrow"/></svg></span></div>
+                    </a>
+                    <a class="page-card" href="order-checkout.html" target="_blank">
+                        <div class="page-card__top"><span class="page-card__step">گام ۵</span><span class="page-card__file">order-checkout.html</span></div>
+                        <h3 class="page-card__title">تایید نهایی و پرداخت</h3>
+                        <p class="page-card__desc">انتخاب نحوه دریافت (پیک یا تحویل حضوری)، شعبه انتخاب‌شده، کد تخفیف و خلاصه پرداخت.</p>
+                        <div class="page-card__foot"><span>مشاهده صفحه</span><span class="page-card__arrow"><svg class="icon"><use href="#i-arrow"/></svg></span></div>
+                    </a>
+                    <a class="page-card" href="order-address.html" target="_blank">
+                        <div class="page-card__top"><span class="page-card__step">گام ۶</span><span class="page-card__file">order-address.html</span></div>
+                        <h3 class="page-card__title">انتخاب آدرس ارسال</h3>
+                        <p class="page-card__desc">انتخاب از آدرس‌های ثبت‌شده و مدال مشترک افزودن/ویرایش آدرس با نقشه و موقعیت‌یاب.</p>
+                        <div class="page-card__foot"><span>مشاهده صفحه</span><span class="page-card__arrow"><svg class="icon"><use href="#i-arrow"/></svg></span></div>
+                    </a>
+                    <a class="page-card" href="payment-success.html" target="_blank">
+                        <div class="page-card__top"><span class="page-card__step page-card__step--green">پرداخت موفق</span><span class="page-card__file">payment-success.html</span></div>
+                        <h3 class="page-card__title">نتیجه درگاه — موفق</h3>
+                        <p class="page-card__desc">صفحه تأیید پرداخت موفق و هدایت کاربر به صفحه پیگیری سفارش.</p>
+                        <div class="page-card__foot"><span>مشاهده صفحه</span><span class="page-card__arrow"><svg class="icon"><use href="#i-arrow"/></svg></span></div>
+                    </a>
+                    <a class="page-card" href="payment-failed.html" target="_blank">
+                        <div class="page-card__top"><span class="page-card__step">پرداخت ناموفق</span><span class="page-card__file">payment-failed.html</span></div>
+                        <h3 class="page-card__title">نتیجه درگاه — ناموفق</h3>
+                        <p class="page-card__desc">نمایش خطای تراکنش بانکی همراه با دکمه بازگشت و تلاش مجدد.</p>
+                        <div class="page-card__foot"><span>مشاهده صفحه</span><span class="page-card__arrow"><svg class="icon"><use href="#i-arrow"/></svg></span></div>
+                    </a>
+                    <a class="page-card" href="order-tracking.html" target="_blank">
+                        <div class="page-card__top"><span class="page-card__step page-card__step--yellow">پیگیری ۱</span><span class="page-card__file">order-tracking.html</span></div>
+                        <h3 class="page-card__title">پیگیری — در انتظار تایید</h3>
+                        <p class="page-card__desc">تایم‌لاین ۴ مرحله‌ای، زمان تقریبی تایید شعبه، جزئیات فاکتور و امکان لغو سفارش.</p>
+                        <div class="page-card__foot"><span>مشاهده صفحه</span><span class="page-card__arrow"><svg class="icon"><use href="#i-arrow"/></svg></span></div>
+                    </a>
+                    <a class="page-card" href="order-tracking-preparing.html" target="_blank">
+                        <div class="page-card__top"><span class="page-card__step page-card__step--yellow">پیگیری ۲</span><span class="page-card__file">order-tracking-preparing.html</span></div>
+                        <h3 class="page-card__title">پیگیری — در حال آماده‌سازی</h3>
+                        <p class="page-card__desc">نقشه مسیر خیابانی شعبه تا مقصد، کارت‌های شعبه و آدرس و دکمه تماس با پشتیبانی.</p>
+                        <div class="page-card__foot"><span>مشاهده صفحه</span><span class="page-card__arrow"><svg class="icon"><use href="#i-arrow"/></svg></span></div>
+                    </a>
+                    <a class="page-card" href="order-tracking-shipping.html" target="_blank">
+                        <div class="page-card__top"><span class="page-card__step page-card__step--yellow">پیگیری ۳</span><span class="page-card__file">order-tracking-shipping.html</span></div>
+                        <h3 class="page-card__title">پیگیری — ارسال با پیک</h3>
+                        <p class="page-card__desc">نمایش پین پیک روی مسیر خیابانی، کارت اطلاعات پیک با دکمه‌های تماس و پیام.</p>
+                        <div class="page-card__foot"><span>مشاهده صفحه</span><span class="page-card__arrow"><svg class="icon"><use href="#i-arrow"/></svg></span></div>
+                    </a>
+                    <a class="page-card" href="order-tracking-delivered.html" target="_blank">
+                        <div class="page-card__top"><span class="page-card__step page-card__step--green">پیگیری ۴</span><span class="page-card__file">order-tracking-delivered.html</span></div>
+                        <h3 class="page-card__title">پیگیری — تحویل شده و امتیاز</h3>
+                        <p class="page-card__desc">تکمیل تایم‌لاین تحویل سفارش همراه با ویجت ۵ ستاره ثبت امتیاز و نظر مشتری.</p>
+                        <div class="page-card__foot"><span>مشاهده صفحه</span><span class="page-card__arrow"><svg class="icon"><use href="#i-arrow"/></svg></span></div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- بخش ۳: پنل کاربری -->
+            <section class="cat-section" data-cat="panel">
+                <div class="cat-head">
+                    <div class="cat-head__right">
+                        <span class="cat-head__num">۰۳</span>
+                        <h2 class="cat-head__title">پنل کاربری مشتریان</h2>
+                    </div>
+                    <span class="cat-head__sub">۶ صفحه</span>
+                </div>
+                <div class="cards-grid">
+                    <a class="page-card" href="dashboard.html" target="_blank">
+                        <div class="page-card__top"><span class="page-card__step">پیشخوان</span><span class="page-card__file">dashboard.html</span></div>
+                        <h3 class="page-card__title">داشبورد کاربری</h3>
+                        <p class="page-card__desc">کارت خوش‌آمدگویی، آمار کیف پول و امتیاز، سفارش‌های اخیر (با مدال جزئیات) و آدرس‌ها.</p>
+                        <div class="page-card__foot"><span>مشاهده صفحه</span><span class="page-card__arrow"><svg class="icon"><use href="#i-arrow"/></svg></span></div>
+                    </a>
+                    <a class="page-card" href="wallet.html" target="_blank">
+                        <div class="page-card__top"><span class="page-card__step page-card__step--dark">مالی</span><span class="page-card__file">wallet.html</span></div>
+                        <h3 class="page-card__title">کیف پول</h3>
+                        <p class="page-card__desc">موجودی فعلی، تب‌های شارژ و برداشت، مبالغ پیشنهادی سریع و تاریخچه تراکنش‌ها.</p>
+                        <div class="page-card__foot"><span>مشاهده صفحه</span><span class="page-card__arrow"><svg class="icon"><use href="#i-arrow"/></svg></span></div>
+                    </a>
+                    <a class="page-card" href="orders.html" target="_blank">
+                        <div class="page-card__top"><span class="page-card__step page-card__step--dark">سفارش‌ها</span><span class="page-card__file">orders.html</span></div>
+                        <h3 class="page-card__title">لیست سفارشات</h3>
+                        <p class="page-card__desc">جدول کامل سفارش‌ها، صفحه‌بندی و مدال اختصاصی نمایش اقلام، تایم‌لاین و چاپ رسید.</p>
+                        <div class="page-card__foot"><span>مشاهده صفحه</span><span class="page-card__arrow"><svg class="icon"><use href="#i-arrow"/></svg></span></div>
+                    </a>
+                    <a class="page-card" href="profile.html" target="_blank">
+                        <div class="page-card__top"><span class="page-card__step page-card__step--dark">پروفایل</span><span class="page-card__file">profile.html</span></div>
+                        <h3 class="page-card__title">اطلاعات کاربری</h3>
+                        <p class="page-card__desc">تغییر تصویر پروفایل، انتخابگر تاریخ تولد شمسی، مدال تغییر شماره همراه و فرم اطلاعات.</p>
+                        <div class="page-card__foot"><span>مشاهده صفحه</span><span class="page-card__arrow"><svg class="icon"><use href="#i-arrow"/></svg></span></div>
+                    </a>
+                    <a class="page-card" href="addresses.html" target="_blank">
+                        <div class="page-card__top"><span class="page-card__step page-card__step--dark">نشانی</span><span class="page-card__file">addresses.html</span></div>
+                        <h3 class="page-card__title">آدرس‌های شما</h3>
+                        <p class="page-card__desc">کارت‌های آدرس با پیش‌نمایش نقشه به همراه مدال مشترک افزودن، ویرایش و حذف آدرس.</p>
+                        <div class="page-card__foot"><span>مشاهده صفحه</span><span class="page-card__arrow"><svg class="icon"><use href="#i-arrow"/></svg></span></div>
+                    </a>
+                    <a class="page-card" href="guide.html" target="_blank">
+                        <div class="page-card__top"><span class="page-card__step page-card__step--dark">پشتیبانی</span><span class="page-card__file">guide.html</span></div>
+                        <h3 class="page-card__title">راهنما و سوالات پنل</h3>
+                        <p class="page-card__desc">آکاردئون سوالات متداول مشتریان درون سایدبار یکپارچه پنل کاربری.</p>
+                        <div class="page-card__foot"><span>مشاهده صفحه</span><span class="page-card__arrow"><svg class="icon"><use href="#i-arrow"/></svg></span></div>
+                    </a>
+                </div>
+            </section>
+
+            <!-- بخش ۴: صفحات خطا و وضعیت -->
+            <section class="cat-section" data-cat="status">
+                <div class="cat-head">
+                    <div class="cat-head__right">
+                        <span class="cat-head__num">۰۴</span>
+                        <h2 class="cat-head__title">صفحات وضعیت و خطاهای سیستم</h2>
+                    </div>
+                    <span class="cat-head__sub">۲ صفحه</span>
+                </div>
+                <div class="cards-grid">
+                    <a class="page-card" href="404.html" target="_blank">
+                        <div class="page-card__top"><span class="page-card__step">خطا</span><span class="page-card__file">404.html</span></div>
+                        <h3 class="page-card__title">صفحه پیدا نشد (۴۰۴)</h3>
+                        <p class="page-card__desc">طراحی اختصاصی صفحه خطای ۴۰۴ با تصویرسازی برند برای دسکتاپ و موبایل.</p>
+                        <div class="page-card__foot"><span>مشاهده صفحه</span><span class="page-card__arrow"><svg class="icon"><use href="#i-arrow"/></svg></span></div>
+                    </a>
+                    <a class="page-card" href="offline.html" target="_blank">
+                        <div class="page-card__top"><span class="page-card__step">آفلاین</span><span class="page-card__file">offline.html</span></div>
+                        <h3 class="page-card__title">عدم اتصال به اینترنت</h3>
+                        <p class="page-card__desc">صفحه خطای قطعی شبکه با آیکون وکتور درون‌خطی و دکمه تلاش مجدد.</p>
+                        <div class="page-card__foot"><span>مشاهده صفحه</span><span class="page-card__arrow"><svg class="icon"><use href="#i-arrow"/></svg></span></div>
+                    </a>
+                </div>
+            </section>
+
+            <div class="empty-state" id="emptyState">صفحه‌ای با این عبارت پیدا نشد.</div>
+        </main>
+
+        <!-- ================= Footer ================= -->
+        <footer class="poster-foot">
+            <div class="poster-foot__brand">
+                <img src="assets/images/Logo-Footer.png" alt="استودیو ذغالی" width="96" height="26">
+                <span>پکیج فرانت‌اند قالب اختصاصی استودیو ذغالی · ۱۴۰۵</span>
+            </div>
+            <span class="poster-foot__note">برای بررسی ریسپانسیو موبایل می‌توانید از Inspect مرورگر استفاده کنید.</span>
+        </footer>
+
+        <div class="checker-bar" aria-hidden="true"></div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const sections = document.querySelectorAll('.cat-section');
+        const searchInput = document.getElementById('pageSearch');
+        const emptyState = document.getElementById('emptyState');
+        let activeCat = 'all';
+
+        function applyFilter() {
+            const q = searchInput.value.trim().toLowerCase();
+            let totalVisible = 0;
+
+            sections.forEach(function (sec) {
+                const catMatch = activeCat === 'all' || sec.dataset.cat === activeCat;
+                let visibleInSec = 0;
+
+                sec.querySelectorAll('.page-card').forEach(function (card) {
+                    const text = card.textContent.toLowerCase();
+                    const show = catMatch && (!q || text.includes(q));
+                    card.hidden = !show;
+                    if (show) { visibleInSec++; totalVisible++; }
+                });
+
+                sec.hidden = visibleInSec === 0;
+            });
+
+            emptyState.classList.toggle('is-visible', totalVisible === 0);
+        }
+
+        filterBtns.forEach(function (btn) {
+            btn.addEventListener('click', function () {
+                activeCat = btn.dataset.filter;
+                filterBtns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+                applyFilter();
+            });
+        });
+
+        searchInput.addEventListener('input', applyFilter);
+    })();
+</script>
+</body>
+</html>

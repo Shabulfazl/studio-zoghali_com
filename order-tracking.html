@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>پیگیری سفارش | استودیو ذغالی</title>
+    <meta name="description" content="پیگیری لحظه‌ای وضعیت آماده‌سازی و ارسال سفارش در استودیو ذغالی.">
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+
+    <link rel="stylesheet" href="assets/css/base.css">
+    <link rel="stylesheet" href="assets/css/components/buttons.css">
+    <link rel="stylesheet" href="assets/css/sections/header.css">
+    <link rel="stylesheet" href="assets/css/sections/order-flow.css">
+</head>
+<body class="flow-body flow-page--tracking" data-flow-page="tracking">
+
+<!-- SVG Sprite -->
+<svg xmlns="http://www.w3.org/2000/svg" hidden>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5m7-7-7 7 7 7"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m15 6-6 6 6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 13 4 4L19 7"/></symbol>
+    <symbol id="i-x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m15 9-6 6M9 9l6 6"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 9.5 12 3l9 6.5V19a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 21v-7h6v7"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 17v-5a8 8 0 0 1 16 0v5"/><rect x="3" y="13" width="4" height="6" rx="1.5"/><rect x="17" y="13" width="4" height="6" rx="1.5"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <!-- آیکون‌های ۴ مرحله تایم‌لاین -->
+    <symbol id="i-spinner" viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></symbol>
+    <symbol id="i-cloche" viewBox="0 0 24 24"><path d="M3 18h18M5 18a7 7 0 0 1 14 0M12 8v3M10 8h4"/></symbol>
+    <symbol id="i-delivery" viewBox="0 0 24 24"><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/><path d="M9 17.5h6M17.5 15l-2-6H12M14 9h3l2 3v3M5 12h6v5.5"/></symbol>
+    <symbol id="i-package-check" viewBox="0 0 24 24"><path d="M12 3 4 7.5v9L12 21l8-4.5v-9L12 3ZM4 7.5 12 12l8-4.5M12 12v9"/><path d="m14.5 15.5 2 2 3.5-3.5"/></symbol>
+    <symbol id="i-store-solid" viewBox="0 0 24 24"><path d="M4.6 4h14.8a1.5 1.5 0 0 1 1.4 1l1.1 3.4A3.2 3.2 0 0 1 18.8 12a3.1 3.1 0 0 1-2.3-1 3.2 3.2 0 0 1-4.5 0 3.2 3.2 0 0 1-4.5 0 3.1 3.1 0 0 1-2.3 1 3.2 3.2 0 0 1-3.1-3.6L3.2 5a1.5 1.5 0 0 1 1.4-1ZM4 13.8V19a2 2 0 0 0 2 2h4v-5a2 2 0 0 1 4 0v5h4a2 2 0 0 0 2-2v-5.2a4.8 4.8 0 0 1-1.2.2 4.7 4.7 0 0 1-2.3-.6 4.7 4.7 0 0 1-4.5 0 4.7 4.7 0 0 1-4.5 0 4.7 4.7 0 0 1-2.3.6 4.8 4.8 0 0 1-1.2-.2Z"/></symbol>
+    <symbol id="i-pin-solid" viewBox="0 0 24 24"><path d="M12 2C7.6 2 4 5.6 4 10c0 5.6 7 11.4 7.3 11.7a1 1 0 0 0 1.4 0C13 21.4 20 15.6 20 10c0-4.4-3.6-8-8-8Zm0 11a3 3 0 1 1 0-6 3 3 0 0 1 0 6Z"/></symbol>
+</svg>
+
+<!-- ================= Desktop Header (Matches home-page.html) ================= -->
+<header class="site-header d-none d-lg-block">
+    <div class="container">
+        <nav class="navbar navbar-expand-lg site-header__bar" aria-label="ناوبری اصلی">
+            <a class="navbar-brand site-header__logo" href="home-page.html">
+                <img src="assets/images/Logo-Header.png" alt="استودیو ذغالی" width="48" height="48">
+            </a>
+            <div class="d-flex align-items-center flex-grow-1 gap-3">
+                <ul class="navbar-nav site-header__nav">
+                    <li class="nav-item"><a class="nav-link" href="order-menu.html">منو</a></li>
+                    <li class="nav-item"><a class="nav-link" href="order-branch.html">لیست شعب</a></li>
+                    <li class="nav-item"><a class="nav-link" href="home-page.html#about">درباره استودیو ذغالی</a></li>
+                    <li class="nav-item"><a class="nav-link" href="blog-archive.html">مجله استودیو ذغالی</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#">تماس با ما</a></li>
+                </ul>
+                <form class="search-box mx-auto" role="search">
+                    <svg class="icon"><use href="#i-search"/></svg>
+                    <input type="search" placeholder="جستجو کنید..." aria-label="جستجو">
+                </form>
+                <div class="d-flex gap-2">
+                    <a href="order-cart.html" class="btn-square" aria-label="سبد خرید">
+                        <svg class="icon"><use href="#i-bag"/></svg>
+                        <span class="btn-square__count">۲</span>
+                    </a>
+                    <a href="dashboard.html" class="btn-square" aria-label="حساب کاربری">
+                        <svg class="icon"><use href="#i-user"/></svg>
+                    </a>
+                </div>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<!-- ================= Mobile Header ================= -->
+<header class="track-mobile-header">
+    <div class="track-mobile-header__start">
+        <a class="flow-header__back" href="home-page.html" aria-label="بازگشت">
+            <svg class="icon icon--flip"><use href="#i-arrow"/></svg>
+        </a>
+        <h1 class="track-mobile-header__title">پیگیری سفارش</h1>
+    </div>
+
+    <a href="tel:002001002" class="flow-support-btn" aria-label="تماس با پشتیبانی">
+        <svg class="icon"><use href="#i-headset"/></svg>
+        <span class="flow-support-btn__text">پشتیبانی</span>
+    </a>
+</header>
+
+<!-- ================= Main: Order Tracking ================= -->
+<main class="checkout-page">
+    <div class="container">
+        <!-- نوار بالای دسکتاپ: مسیر صفحه + دکمه تماس با پشتیبانی (بازشونده روی هاور) -->
+        <div class="flow-head-bar">
+            <nav aria-label="مسیر صفحه">
+                <ol class="flow-breadcrumb">
+                    <li><a href="home-page.html">خانه</a><svg class="icon flow-breadcrumb__sep"><use href="#i-chevron"/></svg></li>
+                    <li><a href="orders.html">سفارش‌ها</a><svg class="icon flow-breadcrumb__sep"><use href="#i-chevron"/></svg></li>
+                    <li aria-current="page">پیگیری سفارش</li>
+                </ol>
+            </nav>
+
+            <a href="tel:002001002" class="flow-support-btn" aria-label="تماس با پشتیبانی">
+                <svg class="icon"><use href="#i-headset"/></svg>
+                <span class="flow-support-btn__text">پشتیبانی</span>
+            </a>
+        </div>
+
+        <div class="track-layout">
+            <!-- ستون راست: تایم‌لاین وضعیت، بنر و اطلاعات شعبه و آدرس -->
+            <div class="track-col">
+                <section class="track-card" aria-label="وضعیت فعلی سفارش">
+                    <!-- تایم‌لاین ۴ مرحله‌ای (کلاس is-done برای مرحله تکمیل‌شده و is-current برای مرحله فعال) -->
+                    <ol class="track-steps">
+                        <li class="track-step is-current" aria-current="step">
+                            <span class="track-step__icon">
+                                <svg class="icon d-none d-lg-block"><use href="#i-check"/></svg>
+                                <svg class="icon d-lg-none"><use href="#i-spinner"/></svg>
+                            </span>
+                            <span class="track-step__label">در انتظار تایید</span>
+                        </li>
+                        <li class="track-step">
+                            <span class="track-step__icon"><svg class="icon"><use href="#i-cloche"/></svg></span>
+                            <span class="track-step__label">در حال آماده‌سازی</span>
+                        </li>
+                        <li class="track-step">
+                            <span class="track-step__icon"><svg class="icon"><use href="#i-delivery"/></svg></span>
+                            <span class="track-step__label">در مسیر</span>
+                        </li>
+                        <li class="track-step">
+                            <span class="track-step__icon"><svg class="icon"><use href="#i-package-check"/></svg></span>
+                            <span class="track-step__label">تحویل شده</span>
+                        </li>
+                    </ol>
+
+                    <!-- بنر پیام وضعیت -->
+                    <div class="track-banner">
+                        <div class="track-banner__body">
+                            <h2 class="track-banner__title">سفارش شما در انتظار تایید شعبه است.</h2>
+                            <p class="track-banner__desc">سفارش شما با موفقیت ثبت شد و هم‌اکنون در انتظار تایید شعبه قرار دارد.</p>
+                            <span class="track-banner__eta">
+                                <svg class="icon"><use href="#i-clock"/></svg>
+                                زمان تقریبی تایید: ۲ تا ۴ دقیقه
+                            </span>
+                        </div>
+                        <img class="track-banner__art" src="assets/images/tracking-status.png" alt="وضعیت سفارش" width="195" height="145">
+                    </div>
+                </section>
+
+                <!-- اطلاعات شعبه، شماره سفارش و آدرس تحویل -->
+                <section class="track-info-group" aria-label="اطلاعات شعبه و ارسال">
+                    <div class="track-info-block">
+                        <div class="track-info-head">
+                            <span class="track-info-head__icon" aria-hidden="true">
+                                <svg><use href="#i-store-solid"/></svg>
+                            </span>
+                            <div class="track-info-head__body">
+                                <h2 class="track-info-head__title">شعبه مرکزی</h2>
+                                <p class="track-info-head__sub">سفارش رو آماده می‌کنیم تا از شعبه تحویل بگیری</p>
+                            </div>
+                        </div>
+
+                        <div class="track-meta-rows">
+                            <div class="track-meta-row">
+                                <span class="track-meta-row__label">شماره سفارش</span>
+                                <span class="track-meta-row__val track-meta-row__val--code">#۱۴۰۵۰۳۳۸</span>
+                            </div>
+                            <div class="track-meta-row d-lg-none">
+                                <span class="track-meta-row__label">روش پرداخت</span>
+                                <span class="track-meta-row__val">پرداخت آنلاین</span>
+                            </div>
+                            <div class="track-meta-row track-address-desktop">
+                                <span class="track-meta-row__label">آدرس تحویل</span>
+                                <span class="track-meta-row__val">
+                                    <svg class="icon"><use href="#i-pin"/></svg>
+                                    تهران، خیابان ولیعصر، پلاک ۱۲۳
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- کارت مستقل آدرس تحویل در موبایل -->
+                    <div class="track-info-block track-address-mobile">
+                        <div class="track-info-head border-0 pb-0">
+                            <span class="track-info-head__icon" aria-hidden="true">
+                                <svg><use href="#i-pin-solid"/></svg>
+                            </span>
+                            <div class="track-info-head__body">
+                                <h2 class="track-info-head__title">آدرس تحویل</h2>
+                                <p class="track-info-head__sub">تهران، خیابان ولیعصر، پلاک ۱۲۳</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- ستون چپ: جزئیات سفارش، خلاصه پرداخت و دکمه‌ها -->
+            <aside class="track-summary" aria-label="جزئیات و خلاصه سفارش">
+                <section class="track-summary__section" aria-labelledby="trackItemsTitle">
+                    <h2 class="track-summary__title" id="trackItemsTitle">جزئیات سفارش</h2>
+
+                    <div class="track-items">
+                        <article class="track-item">
+                            <div class="track-item__thumb">
+                                <img src="assets/images/Burger-1.png" alt="عنوان محصول" width="76" height="74">
+                            </div>
+                            <div class="track-item__info">
+                                <h3 class="track-item__name">عنوان محصول</h3>
+                                <p class="track-item__desc">گوشت ۱۲۰ گرمی، گوجه، سبزیجات تازه</p>
+                                <span class="track-item__price">۲۸۹,۰۰۰ تومان</span>
+                            </div>
+                            <span class="flow-qty-badge">1 ×</span>
+                        </article>
+
+                        <article class="track-item">
+                            <div class="track-item__thumb">
+                                <img src="assets/images/Burger-2.png" alt="عنوان محصول" width="76" height="74">
+                            </div>
+                            <div class="track-item__info">
+                                <h3 class="track-item__name">عنوان محصول</h3>
+                                <p class="track-item__desc">گوشت ۱۲۰ گرمی، گوجه، سبزیجات تازه</p>
+                                <span class="track-item__price">۲۸۹,۰۰۰ تومان</span>
+                            </div>
+                            <span class="flow-qty-badge">1 ×</span>
+                        </article>
+                    </div>
+                </section>
+
+                <section class="track-summary__section" aria-labelledby="trackSummaryTitle">
+                    <h2 class="track-summary__title" id="trackSummaryTitle">خلاصه پرداخت</h2>
+
+                    <div class="cart-summary__rows">
+                        <div class="cart-summary__row">
+                            <span class="cart-summary__label">جمع محصولات</span>
+                            <span class="cart-summary__val">۲,۰۰۰,۰۰۰ تومان</span>
+                        </div>
+                        <div class="cart-summary__row">
+                            <span class="cart-summary__label">هزینه ارسال</span>
+                            <span class="cart-summary__val">۲۰۰,۰۰۰ تومان</span>
+                        </div>
+                        <div class="cart-summary__row">
+                            <span class="cart-summary__label">تخفیف سفارش</span>
+                            <span class="cart-summary__val cart-summary__val--discount">۲,۰۰۰,۰۰۰ تومان (۵٪)</span>
+                        </div>
+                        <div class="cart-summary__row">
+                            <span class="cart-summary__label">مبلغ قابل پرداخت</span>
+                            <div class="cart-summary__payable">
+                                <span class="cart-summary__old">۱۲,۰۰۰,۰۰۰</span>
+                                <span class="cart-summary__final">۱۰,۰۰۰,۰۰۰ تومان</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- دکمه‌های دسکتاپ -->
+                    <div class="track-actions">
+                        <button type="button" class="flow-btn flow-btn--neutral">
+                            <svg class="icon"><use href="#i-x-circle"/></svg>
+                            <span>لغو سفارش</span>
+                        </button>
+                        <a href="home-page.html" class="flow-btn flow-btn--primary">
+                            <svg class="icon"><use href="#i-home"/></svg>
+                            <span>بازگشت به خانه</span>
+                        </a>
+                    </div>
+                </section>
+            </aside>
+        </div>
+    </div>
+</main>
+
+<!-- نوار دکمه‌های ثابت پایین موبایل -->
+<div class="track-mobile-actions">
+    <button type="button" class="flow-btn flow-btn--neutral">لغو سفارش</button>
+    <a href="home-page.html" class="flow-btn flow-btn--primary">بازگشت به خانه</a>
+</div>
+
+</body>
+</html>

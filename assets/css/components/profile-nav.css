@@ -1,0 +1,173 @@
+/* ==========================================================================
+   Component: Profile Sidebar & Navigation (Shared across all panel pages)
+   ========================================================================== */
+
+.dashboard {
+    padding-block: 1.5rem var(--section-gap);
+}
+
+.dashboard__side {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-height: 36rem;
+    border-inline-end: 1px solid #eceef2;
+    padding-inline-end: 1.5rem;
+}
+
+.dashboard__main {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+    align-content: start;
+}
+
+/* کارت پروفایل با نوار شطرنجی برند */
+.profile-card {
+    position: relative;
+    overflow: hidden;
+    padding: 0.5rem 1rem 1.2rem;
+    text-align: center;
+    background: var(--color-white);
+    border: 1px solid #e5e7eb;
+    border-radius: 1.15rem;
+}
+
+.profile-card::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto;
+    height: 30px;
+    background: conic-gradient(
+            var(--color-primary) 25%,
+            var(--color-white) 0 50%,
+            var(--color-primary) 0 75%,
+            var(--color-white) 0
+    )
+    0 0 / 28px 28px;
+}
+
+.profile-card__avatar {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: 90px;
+    height: 90px;
+    margin: 0.1rem auto 0.7rem;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #f3f4f6;
+}
+
+.profile-card__name {
+    margin: 0 0 0.2rem;
+    font-size: 0.95rem;
+    font-weight: 800;
+    color: var(--color-text);
+    line-height: 1.5;
+}
+
+.profile-card__phone {
+    margin: 0;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-text);
+    letter-spacing: 0.04em;
+    direction: ltr;
+}
+
+/* منوی ناوبری پروفایل */
+.profile-nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.6rem;
+}
+
+.profile-nav__link {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    min-height: 46px;
+    padding: 0.6rem 0.95rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--color-text);
+    background: var(--color-white);
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    transition: background-color var(--transition), border-color var(--transition), color var(--transition);
+}
+
+.profile-nav__link .icon {
+    width: 1.2rem;
+    height: 1.2rem;
+    stroke-width: 1.8;
+}
+
+.profile-nav__link:hover {
+    color: var(--color-primary);
+    border-color: rgba(212, 20, 28, 0.35);
+    background: #fff8f8;
+}
+
+.profile-nav__link.is-active {
+    color: var(--color-white);
+    background: var(--color-primary);
+    border-color: var(--color-primary);
+    font-weight: 700;
+}
+
+.profile-nav__link.is-active:hover {
+    color: var(--color-white);
+    background: var(--color-primary-dark);
+    border-color: var(--color-primary-dark);
+}
+
+/* لینک خروج در پایین سایدبار */
+.profile-nav__logout {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.55rem;
+    margin-top: auto;
+    padding-top: 2rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--color-text);
+    transition: color var(--transition);
+}
+
+.profile-nav__logout .icon {
+    width: 1.15rem;
+    height: 1.15rem;
+    stroke-width: 1.8;
+}
+
+.profile-nav__logout:hover {
+    color: var(--color-primary);
+}
+
+@media (max-width: 991.98px) {
+    .dashboard__side {
+        min-height: 0;
+        border-inline-end: 0;
+        padding-inline-end: calc(var(--bs-gutter-x, 1.5rem) * 0.5);
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #eceef2;
+    }
+
+    .profile-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .profile-nav__logout {
+        margin-top: 0.5rem;
+        padding-top: 0.75rem;
+    }
+}
+
+@media (max-width: 479.98px) {
+    .profile-nav {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}

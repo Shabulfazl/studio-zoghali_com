@@ -1,0 +1,24 @@
+/* Section: Orders Page */
+.orders-card { padding: 1.65rem 1.75rem 1.75rem; background: var(--color-white); border: 1px solid #e5e7eb; border-radius: var(--radius-lg); }
+.orders-card__head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.1rem; }
+.orders-card__title { margin: 0; font-size: 1.15rem; font-weight: 800; color: var(--color-text); }
+
+.orders-table-wrap { overflow-x: auto; border: 1px solid #e5e7eb; border-radius: .95rem; background: var(--color-white); }
+.orders-table { width: 100%; min-width: 42rem; margin: 0; border-collapse: collapse; font-size: .8rem; color: #374151; }
+.orders-table thead th { height: 50px; padding: 0 1rem; font-size: .78rem; font-weight: 700; color: #4b5563; background: #f8f9fb; border-bottom: 1px solid #eceef2; white-space: nowrap; text-align: center; }
+.orders-table thead th:first-child { text-align: start; width: 72px; }
+.orders-table tbody td { height: 54px; padding: 0 1rem; border-bottom: 1px solid #f1f3f5; white-space: nowrap; text-align: center; vertical-align: middle; }
+.orders-table tbody td:first-child { text-align: start; font-weight: 600; color: var(--color-muted); }
+.orders-table tbody tr { transition: background-color var(--transition); }
+.orders-table tbody tr:hover { background-color: #fcfcfd; }
+.orders-table tbody tr:last-child td { border-bottom: 0; }
+.orders-table__amount { font-weight: 600; color: var(--color-text); }
+.orders-table .status-badge { min-width: 82px; font-weight: 600; }
+
+.orders-detail-btn { display: inline-flex; align-items: center; justify-content: center; width: 30px; height: 30px; padding: 0; color: #374151; background: #f3f4f6; border: 1px solid transparent; border-radius: var(--radius-sm); cursor: pointer; transition: var(--transition); }
+.orders-detail-btn .icon { width: 1rem; height: 1rem; }
+.orders-detail-btn:hover, .orders-detail-btn:focus-visible { color: var(--color-white); background: var(--color-primary); border-color: var(--color-primary); outline: none; }
+
+@media (max-width: 575.98px) {
+    .orders-card { padding: 1rem; border-radius: 1.15rem; }
+}

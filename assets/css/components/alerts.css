@@ -1,0 +1,5 @@
+.alert-brand { padding: .75rem 1rem; margin-bottom: .75rem; font-size: .9rem; border-radius: var(--radius-sm); border-inline-start: 4px solid currentColor; }
+.alert-brand--success { color: #146c43; background: #e6f4ec; }
+.alert-brand--danger  { color: var(--color-primary-dark); background: #fde8e9; }
+.alert-brand--info    { color: #0a58ca; background: #e7f0fd; }
+.alert-brand--warning { color: #8a5a00; background: #fff4db; }

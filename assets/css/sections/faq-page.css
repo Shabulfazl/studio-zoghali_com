@@ -1,0 +1,22 @@
+/* Section: Public FAQ Page */
+.faq-page-body { position: relative; z-index: 2; margin-top: -4.25rem; padding-bottom: var(--section-gap); }
+
+/* Overlapping Category Tabs Slider + Pill Dots */
+.faq-cats { margin-bottom: 2rem; }
+.faq-cats__swiper { padding: .35rem .15rem .75rem; }
+.faq-cat-btn { display: flex; align-items: center; justify-content: center; width: 100%; height: 54px; padding-inline: 1rem; font-family: inherit; font-size: .88rem; font-weight: 800; color: var(--color-dark); background: var(--color-white); border: 1px solid #eceef2; border-radius: .95rem; box-shadow: 0 6px 18px rgba(0, 0, 0, .05); cursor: pointer; white-space: nowrap; transition: background-color var(--transition), color var(--transition), border-color var(--transition), box-shadow var(--transition); }
+.faq-cat-btn:hover { color: var(--color-primary); border-color: rgba(212, 20, 28, .35); }
+.faq-cat-btn.is-active { color: var(--color-white); background: var(--color-primary); border-color: var(--color-primary); box-shadow: 0 10px 22px rgba(212, 20, 28, .24); }
+
+.faq-cats__dots { display: flex; align-items: center; justify-content: center; gap: .35rem; margin-top: .85rem; }
+.faq-cats__dots .swiper-pagination-bullet { width: 7px; height: 7px; margin: 0 !important; background: #d4d7dd; opacity: 1; border-radius: var(--radius-pill); transition: width var(--transition), background-color var(--transition); }
+.faq-cats__dots .swiper-pagination-bullet-active { width: 22px; background: var(--color-primary); }
+
+/* Tab Panels Wrapper */
+.faq-panel { display: none; }
+.faq-panel.is-active { display: block; }
+
+@media (max-width: 991.98px) {
+    .faq-page-body { margin-top: -3.25rem; }
+    .faq-cat-btn { height: 48px; font-size: .82rem; }
+}

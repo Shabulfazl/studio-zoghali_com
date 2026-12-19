@@ -1,0 +1,529 @@
+/* ==========================================================================
+   Component: Order Details Modal + Food Timeline + Mini Order Info Box
+   ========================================================================== */
+
+.order-modal {
+    --om-red: var(--color-primary, #c4232a);
+    --om-border: #e5e7eb;
+    --om-surface: #f8f9fb;
+    --om-text: #18181b;
+    --om-muted: #6b7280;
+}
+
+.order-modal .modal-content {
+    position: relative;
+    overflow: hidden;
+    border: 0;
+    border-radius: 1.5rem;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.18);
+}
+
+/* نوار شطرنجی برند بالای مدال */
+.order-modal .modal-content::before {
+    content: "";
+    display: block;
+    height: 14px;
+    background: conic-gradient(
+            var(--om-red) 25%,
+            #fff 0 50%,
+            var(--om-red) 0 75%,
+            #fff 0
+    )
+    0 0 / 14px 14px;
+}
+
+/* هدر مدال و لوگوی مجموعه */
+.order-modal__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.15rem 1.5rem;
+    border-bottom: 1px solid #eef0f3;
+}
+
+.order-modal__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+}
+
+.order-modal__logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    border-radius: 0.75rem;
+    flex: none;
+}
+
+.order-modal__brand-title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--om-text);
+}
+
+.order-modal__brand-sub {
+    margin: 0.15rem 0 0;
+    font-size: 0.76rem;
+    color: var(--om-muted);
+}
+
+.order-modal__head-meta {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.order-modal__code {
+    padding: 0.3rem 0.7rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: var(--om-text);
+    background: var(--om-surface);
+    border: 1px solid var(--om-border);
+    border-radius: 0.6rem;
+}
+
+.order-modal__body {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    padding: 1.35rem 1.5rem 1.5rem;
+}
+
+/* ================= تایم‌لاین وضعیت سفارش غذا ================= */
+.order-timeline-box {
+    padding: 1.1rem 1rem 1.15rem;
+    background: var(--om-surface);
+    border: 1px solid #eef0f3;
+    border-radius: 1.1rem;
+}
+
+.order-timeline-box__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+}
+
+.order-timeline-box__title {
+    margin: 0;
+    font-size: 0.86rem;
+    font-weight: 800;
+    color: var(--om-text);
+}
+
+.order-timeline-box__eta {
+    font-size: 0.74rem;
+    font-weight: 600;
+    color: var(--om-muted);
+}
+
+.order-timeline {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.order-timeline__step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.45rem;
+}
+
+/* خط اتصال بین مراحل در حالت RTL */
+.order-timeline__step:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 20px;
+    inset-inline-start: calc(50% + 22px);
+    width: calc(100% - 44px);
+    height: 3px;
+    background: #e2e5ea;
+    border-radius: 999px;
+}
+
+.order-timeline__step.is-done:not(:last-child)::after {
+    background: var(--om-red);
+}
+
+.order-timeline__icon {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 42px;
+    height: 42px;
+    color: #9ca3af;
+    background: #fff;
+    border: 2px solid #dfe3e8;
+    border-radius: 50%;
+    transition: all 0.25s ease;
+}
+
+.order-timeline__icon .icon {
+    width: 1.15rem;
+    height: 1.15rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.order-timeline__label {
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: #6b7280;
+}
+
+.order-timeline__time {
+    font-size: 0.68rem;
+    color: #9ca3af;
+    min-height: 1rem;
+}
+
+/* حالت تکمیل شده */
+.order-timeline__step.is-done .order-timeline__icon {
+    color: #fff;
+    background: var(--om-red);
+    border-color: var(--om-red);
+}
+
+.order-timeline__step.is-done .order-timeline__label {
+    color: var(--om-text);
+}
+
+/* حالت مرحله فعلی */
+.order-timeline__step.is-current .order-timeline__icon {
+    color: var(--om-red);
+    background: #fff5f5;
+    border-color: var(--om-red);
+    box-shadow: 0 0 0 5px rgba(196, 35, 42, 0.14);
+}
+
+.order-timeline__step.is-current .order-timeline__label {
+    color: var(--om-red);
+}
+
+/* بنر حالت لغو سفارش */
+.order-timeline-cancelled {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.85rem 1rem;
+    color: #b91c1c;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    border-radius: 0.9rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+.order-timeline-cancelled .icon {
+    flex: none;
+    width: 1.35rem;
+    height: 1.35rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+}
+
+/* ================= لیست غذاهای سفارش داده شده ================= */
+.order-items__title {
+    margin: 0 0 0.7rem;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--om-text);
+}
+
+.order-items__list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.order-item {
+    display: flex;
+    align-items: center;
+    gap: 0.85rem;
+    padding: 0.65rem 0.8rem;
+    background: #fff;
+    border: 1px solid #eceef2;
+    border-radius: 0.95rem;
+}
+
+.order-item__img {
+    width: 56px;
+    height: 56px;
+    object-fit: cover;
+    border-radius: 0.7rem;
+    background: #f3f4f6;
+    flex: none;
+}
+
+.order-item__info {
+    flex: 1;
+    min-width: 0;
+}
+
+.order-item__name {
+    margin: 0 0 0.2rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--om-text);
+}
+
+.order-item__note {
+    margin: 0;
+    font-size: 0.73rem;
+    color: var(--om-muted);
+}
+
+.order-item__meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.25rem;
+    flex: none;
+}
+
+.order-item__qty {
+    padding: 0.15rem 0.5rem;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--om-red);
+    background: #fff1f2;
+    border-radius: 999px;
+}
+
+.order-item__price {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--om-text);
+    white-space: nowrap;
+}
+
+/* ================= مدال مینی اطلاعات سفارش (پایین مدال) ================= */
+.order-mini-modal {
+    padding: 1rem 1.15rem;
+    background: #fff;
+    border: 1px solid #e2e5ea;
+    border-radius: 1.15rem;
+    box-shadow: 0 8px 24px rgba(17, 24, 39, 0.06);
+}
+
+.order-mini-modal__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding-bottom: 0.7rem;
+    margin-bottom: 0.85rem;
+    border-bottom: 1px dashed #e2e5ea;
+}
+
+.order-mini-modal__title {
+    margin: 0;
+    font-size: 0.84rem;
+    font-weight: 800;
+    color: var(--om-text);
+}
+
+.order-mini-modal__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem 1rem;
+    margin-bottom: 0.9rem;
+}
+
+.order-mini-modal__row {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.76rem;
+    color: var(--om-muted);
+}
+
+.order-mini-modal__row .icon {
+    flex: none;
+    width: 0.95rem;
+    height: 0.95rem;
+    color: var(--om-red);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.order-mini-modal__row strong {
+    color: var(--om-text);
+    font-weight: 700;
+}
+
+.order-mini-modal__row--full {
+    grid-column: 1 / -1;
+}
+
+.order-mini-modal__totals {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.5rem;
+    padding: 0.75rem;
+    margin-bottom: 0.9rem;
+    background: var(--om-surface);
+    border-radius: 0.85rem;
+    text-align: center;
+}
+
+.order-mini-modal__total-item span {
+    display: block;
+    font-size: 0.7rem;
+    color: var(--om-muted);
+    margin-bottom: 0.2rem;
+}
+
+.order-mini-modal__total-item strong {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--om-text);
+}
+
+.order-mini-modal__total-item--final strong {
+    color: var(--om-red);
+    font-size: 0.86rem;
+}
+
+.order-mini-modal__actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.6rem;
+}
+
+.order-mini-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    height: 38px;
+    padding-inline: 1rem;
+    font-family: inherit;
+    font-size: 0.78rem;
+    font-weight: 700;
+    border-radius: 0.7rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.order-mini-btn .icon {
+    width: 0.95rem;
+    height: 0.95rem;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.9;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.order-mini-btn--outline {
+    color: var(--om-text);
+    background: #fff;
+    border: 1px solid #d1d5db;
+}
+
+.order-mini-btn--outline:hover {
+    border-color: var(--om-red);
+    color: var(--om-red);
+}
+
+.order-mini-btn--primary {
+    color: #fff;
+    background: var(--om-red);
+    border: 1px solid var(--om-red);
+}
+
+.order-mini-btn--primary:hover {
+    background: #ab1d23;
+    border-color: #ab1d23;
+}
+
+/* ریسپانسیو مدال در موبایل */
+@media (max-width: 575.98px) {
+    .order-modal__header {
+        flex-wrap: wrap;
+        padding: 1rem;
+    }
+
+    .order-modal__body {
+        padding: 1rem;
+    }
+
+    .order-timeline {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.9rem;
+    }
+
+    .order-timeline__step {
+        flex-direction: row;
+        text-align: start;
+        gap: 0.75rem;
+    }
+
+    .order-timeline__step:not(:last-child)::after {
+        top: 42px;
+        inset-inline-start: 20px;
+        width: 2px;
+        height: calc(100% - 26px);
+    }
+
+    .order-mini-modal__grid,
+    .order-mini-modal__totals {
+        grid-template-columns: minmax(0, 1fr);
+        text-align: start;
+    }
+
+    .order-mini-modal__total-item {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .order-mini-modal__actions {
+        flex-direction: column-reverse;
+    }
+
+    .order-mini-btn {
+        width: 100%;
+    }
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+    .order-modal,
+    .order-modal * {
+        visibility: visible;
+    }
+    .order-modal {
+        position: absolute;
+        inset: 0;
+    }
+    .order-mini-modal__actions,
+    .order-modal .btn-close {
+        display: none !important;
+    }
+}

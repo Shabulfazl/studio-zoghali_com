@@ -1,0 +1,9 @@
+/* Section: Addresses Page */
+.addresses-shell { padding: 1.4rem; background: #fff; border: 1px solid #e2e5ea; border-radius: var(--radius-lg); }
+.addresses-shell .panel { height: auto; }
+.addresses-list { display: grid; gap: .9rem; margin-bottom: .9rem; }
+
+@media (max-width: 767.98px) {
+    .addresses-shell { padding: .85rem; border-radius: 1.15rem; }
+    .addresses-shell .panel { padding: 1rem; }
+}
