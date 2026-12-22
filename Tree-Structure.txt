@@ -1,0 +1,47 @@
+StudioZoghali-theme/
+├── style.css                         # هدر شناسنامه قالب وردپرس (بدون کد CSS اضافه)
+├── functions.php                     # بارگذار تمیز و ماژولار پوشه inc/
+├── header.php                        # هدر مشترک + وضعیت شعبه فعال + بج سبد + دکمه ورود اوتینو
+├── footer.php                        # فوتر مشترک + رندر سراسری کامپوننت‌های Notification و Confirm
+├── front-page.php                    # index.html
+├── home.php / archive.php            # blog-archive.html
+├── single.php                        # single-blog.html
+├── single-branch.php                 # صفحه اختصاصی سئوشده هر شعبه (اتصال مستقیم به منوی شعبه)
+├── page.php                          # صفحه استاندارد وردپرس و میزبان صفحات ساخته‌شده با المنتور
+├── comments.php                      # قالب اختصاصی دیدگاه‌ها مطابق comment.css
+├── 404.php                           # 404.html
+├── woocommerce/
+│   └── single-product.php            # product-details.html
+├── page-templates/
+│   ├── template-order-branch.php     # order-branch.html
+│   ├── template-order-address.php    # order-address.html
+│   ├── template-order-menu.php       # order-menu.html
+│   ├── template-order-cart.php       # order-cart.html
+│   ├── template-order-checkout.php   # order-checkout.html
+│   ├── template-payment-success.php  # payment-success.html
+│   ├── template-payment-failed.php   # payment-failed.html
+│   ├── template-order-tracking.php   # ادغام داینامیک ۴ صفحه order-tracking*.html
+│   ├── template-dashboard.php        # dashboard.html
+│   ├── template-orders.php           # orders.html
+│   ├── template-addresses.php        # addresses.html
+│   ├── template-wallet.php           # wallet.html
+│   ├── template-profile.php          # profile.html
+│   ├── template-contact.php          # contact.html
+│   ├── template-faq.php              # faq.html
+│   └── template-guide.php            # guide.html
+├── template-parts/
+│   ├── global/                       # کامپوننت‌های Notification، Confirm، مودال آدرس، صفحه offline.php
+│   ├── home/                         # سکشن‌های صفحه اصلی
+│   ├── panel/                        # منوی کناری پنل کاربری (profile-nav) و کارت‌های آمار
+│   ├── order/                        # پارشیال‌های مراحل پیگیری (waiting/preparing/shipping/delivered)
+│   └── cards/                        # کارت محصول، کارت مقاله، کارت آدرس
+├── inc/
+│   ├── setup.php                     # theme supports، منوها، سایز تصاویر، ووکامرس
+│   ├── assets.php                    # Enqueue شرطی CSS/JS به تفکیک صفحه + نسخه‌گذاری filemtime
+│   ├── elementor.php                 # سازگاری تمیز با صفحات المنتور
+│   ├── woocommerce.php               # هوک‌های فروشگاهی و تطبیق با fastfood-core
+│   ├── ajax-contact.php              # هندلر امن فرم تماس با ما (Nonce + Rate Limit)
+│   ├── panel-guard.php               # محافظت از صفحات پنل کاربری و هدایت به اوتینو
+│   ├── page-registry.php             # نگاشت خودکار URL صفحات سفارش/پنل برای JS و پلاگین
+│   └── theme-options/                # پنل تنظیمات اختصاصی قالب (گام ۶.۶)
+└── assets/                           # پوشه‌های فعلی css/، images/، js/ (+ لایه مشترک ff-api.js)

@@ -1,0 +1,77 @@
+/* ==========================================================================
+   Component: Global Toast Notifications & Custom Confirm Dialog
+   ========================================================================== */
+
+/* 01. Toast Container & Items */
+.ui-toast-stack { position: fixed; top: 1.25rem; left: 50%; z-index: 1200; display: flex; flex-direction: column; align-items: center; gap: .55rem; width: max-content; max-width: calc(100vw - 1.5rem); transform: translateX(-50%); pointer-events: none; }
+.ui-toast-stack--bottom { top: auto; bottom: calc(1.25rem + env(safe-area-inset-bottom)); flex-direction: column-reverse; }
+
+.ui-toast { display: inline-flex; align-items: center; gap: .6rem; max-width: 100%; padding: .65rem 1rem; font-family: var(--font-base); font-size: .82rem; font-weight: 700; color: var(--color-white); background: rgba(24, 24, 27, .94); border: 1px solid rgba(255, 255, 255, .08); border-radius: var(--radius-pill); box-shadow: 0 12px 28px rgba(0, 0, 0, .22); backdrop-filter: blur(8px); pointer-events: auto; opacity: 0; transform: translateY(-10px) scale(.97); transition: opacity .22s ease, transform .22s ease; }
+.ui-toast-stack--bottom .ui-toast { transform: translateY(10px) scale(.97); }
+.ui-toast.is-visible { opacity: 1; transform: translateY(0) scale(1); }
+
+.ui-toast__icon { display: grid; place-items: center; flex: none; width: 22px; height: 22px; border-radius: 50%; }
+.ui-toast__icon svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+.ui-toast__text { line-height: 1.55; word-break: break-word; }
+.ui-toast__close { display: grid; place-items: center; flex: none; width: 22px; height: 22px; margin-inline-start: .15rem; padding: 0; color: rgba(255, 255, 255, .65); background: transparent; border: 0; border-radius: 50%; cursor: pointer; transition: color var(--transition), background-color var(--transition); }
+.ui-toast__close:hover { color: var(--color-white); background: rgba(255, 255, 255, .12); }
+.ui-toast__close svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; }
+
+/* Toast Tones */
+.ui-toast--default .ui-toast__icon { color: var(--color-white); background: rgba(255, 255, 255, .14); }
+.ui-toast--success .ui-toast__icon { color: #fff; background: #16a34a; }
+.ui-toast--error .ui-toast__icon { color: #fff; background: var(--color-primary); }
+.ui-toast--warning .ui-toast__icon { color: var(--color-dark); background: var(--color-accent); }
+.ui-toast--info .ui-toast__icon { color: #fff; background: #2563eb; }
+
+/* 02. Custom Confirm Dialog */
+.ui-confirm-backdrop { position: fixed; inset: 0; z-index: 1190; display: grid; place-items: center; padding: 1rem; background: rgba(17, 17, 20, .52); backdrop-filter: blur(4px); opacity: 0; visibility: hidden; transition: opacity .2s ease, visibility .2s ease; }
+.ui-confirm-backdrop.is-open { opacity: 1; visibility: visible; }
+
+.ui-confirm { position: relative; width: 100%; max-width: 400px; overflow: hidden; font-family: var(--font-base); text-align: center; background: var(--color-white); border-radius: var(--radius-lg); box-shadow: 0 24px 60px rgba(0, 0, 0, .24); transform: translateY(12px) scale(.96); transition: transform .22s ease; }
+.ui-confirm-backdrop.is-open .ui-confirm { transform: translateY(0) scale(1); }
+.ui-confirm::before { content: ""; display: block; height: 12px; background: conic-gradient(var(--color-primary) 25%, var(--color-white) 0 50%, var(--color-primary) 0 75%, var(--color-white) 0) 0 0 / 12px 12px; }
+
+.ui-confirm__body { display: flex; flex-direction: column; align-items: center; padding: 1.5rem 1.4rem 1.35rem; }
+.ui-confirm__icon { display: grid; place-items: center; width: 58px; height: 58px; margin-bottom: 1rem; border-radius: 1rem; }
+.ui-confirm__icon svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ui-confirm__title { margin: 0 0 .45rem; font-size: 1.05rem; font-weight: 900; color: var(--color-dark); line-height: 1.5; }
+.ui-confirm__msg { margin: 0 0 1.4rem; font-size: .84rem; line-height: 1.85; color: var(--color-muted); }
+
+.ui-confirm__actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .65rem; width: 100%; }
+.ui-confirm__btn { display: inline-flex; align-items: center; justify-content: center; height: 44px; padding-inline: 1rem; font-family: inherit; font-size: .84rem; font-weight: 800; border: 1.5px solid transparent; border-radius: .8rem; cursor: pointer; transition: background-color var(--transition), color var(--transition), border-color var(--transition), transform var(--transition); }
+.ui-confirm__btn:active { transform: scale(.98); }
+.ui-confirm__btn--cancel { color: var(--color-text); background: var(--color-white); border-color: #d4d7dd; }
+.ui-confirm__btn--cancel:hover { color: var(--color-dark); background: #f3f4f6; border-color: #b5bcc6; }
+.ui-confirm__btn--ok { color: var(--color-white); background: var(--color-primary); border-color: var(--color-primary); }
+.ui-confirm__btn--ok:hover { background: var(--color-primary-dark); border-color: var(--color-primary-dark); }
+
+/* Confirm Tones */
+.ui-confirm--danger .ui-confirm__icon { color: var(--color-primary); background: #fdecee; }
+.ui-confirm--primary .ui-confirm__icon { color: var(--color-primary); background: #fdecee; }
+.ui-confirm--warning .ui-confirm__icon { color: #b45309; background: #fef3c7; }
+.ui-confirm--warning .ui-confirm__btn--ok { color: var(--color-dark); background: var(--color-accent); border-color: var(--color-accent); }
+.ui-confirm--warning .ui-confirm__btn--ok:hover { background: #e5a324; border-color: #e5a324; }
+.ui-confirm--success .ui-confirm__icon { color: #15803d; background: #dcfce7; }
+.ui-confirm--success .ui-confirm__btn--ok { background: #439e46; border-color: #439e46; }
+.ui-confirm--success .ui-confirm__btn--ok:hover { background: #368339; border-color: #368339; }
+
+.ui-lock-scroll { overflow: hidden; }
+
+@media (max-width: 575.98px) {
+    .ui-toast { border-radius: 1rem; font-size: .78rem; padding: .6rem .85rem; }
+    .ui-confirm { max-width: 100%; border-radius: 1.25rem; }
+    .ui-confirm__body { padding: 1.3rem 1.1rem 1.15rem; }
+}
+
+/* Confirm Loading / Busy State */
+.ui-confirm-backdrop.is-busy { cursor: wait; }
+.ui-confirm__btn { gap: .5rem; }
+.ui-confirm__btn:disabled { opacity: .65; cursor: not-allowed; pointer-events: none; }
+.ui-confirm__btn.is-loading { opacity: .92; }
+.ui-confirm__dots { display: none; align-items: center; gap: 4px; }
+.ui-confirm__btn.is-loading .ui-confirm__dots { display: inline-flex; }
+.ui-confirm__dots i { width: 5px; height: 5px; background: currentColor; border-radius: 50%; animation: uiDotPulse 1s ease-in-out infinite; }
+.ui-confirm__dots i:nth-child(2) { animation-delay: .16s; }
+.ui-confirm__dots i:nth-child(3) { animation-delay: .32s; }
+@keyframes uiDotPulse { 0%, 80%, 100% { opacity: .28; transform: scale(.75); } 40% { opacity: 1; transform: scale(1); } }
